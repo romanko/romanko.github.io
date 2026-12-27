@@ -77,3 +77,39 @@ html[data-sky="4"]{--pos:55% calc(50% - 196px)}
 html:before{background-color:#060e1a;background-blend-mode:normal,normal,screen}
 footer small,footer small a{color:#c0cbd9;font:12px/1.4 system-ui}
 footer small a:last-child{white-space:nowrap}
+
+/* DTM 1.3 */
+html.portal{background:#060e1e}
+html.portal:before{
+ height:max(100vh,1020px);background:
+ radial-gradient(ellipse 27% 36% at 69% 27%,#030a17dd,transparent),
+ linear-gradient(#04091966,#060d2033 35%,#050d1f77),
+ url(images/stars.svg) 50% 0 / 940px 780px repeat,
+ linear-gradient(120deg,#10264288,#07152bcc 58%,#0e284080),
+ url(images/eso0932a.jpg) center 39% / cover;
+ background-blend-mode:normal
+}
+.portal header{padding:14px 0}
+.portal .hero{padding:8px 0;gap:2%}
+.portal .diagram{display:block;width:min(49%,465px);margin-right:3%;border-radius:6px}
+.portal .emblem{display:block;width:100%;height:auto}
+.portal h1{font-size:clamp(48px,7vw,85px)}
+.portal:lang(ru) h1{font-size:clamp(38px,5vw,57px)}
+.portal nav{background:#071121ad;border-radius:3px}
+.portal nav a{padding-block:14px}
+.portal footer{padding-top:15px}
+.portal body{padding-bottom:16px}
+@media(max-width:780px){
+.portal .hero{padding:12px 0}
+.portal .diagram{width:54%;margin-right:-2%}
+.portal h1{font-size:8.8vw}
+.portal:lang(ru) h1{font-size:6.85vw}
+.portal nav a{padding-block:14px}
+}
+@media(max-width:530px){
+.portal .hero{flex-direction:column;padding:18px 0 12px}
+.portal .diagram{width:85%;max-width:295px;margin:8px 0 0}
+.portal h1{font-size:9.2vw}.portal:lang(ru) h1{font-size:8vw}
+.portal br{display:none}.portal em:before{content:' '}
+.portal nav a{padding-block:11px}
+}
