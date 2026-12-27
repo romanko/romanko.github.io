@@ -97,3 +97,13 @@ new ResizeObserver(()=>{
  const angle=Math.atan(width*.46/height)*180/Math.PI;
  skyBox.style.setProperty('--arc',angle+'deg');
 }).observe(skyBox);
+
+// Open the same model from the book and related projects.
+function openDiagramLink(){
+ if(location.hash==='#dtm'&&!modal.open)diagram(2);
+}
+window.addEventListener('hashchange',openDiagramLink);
+modal.addEventListener('close',()=>{
+ if(location.hash==='#dtm') history.replaceState(null,'',location.pathname+location.search);
+});
+openDiagramLink();
