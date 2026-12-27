@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Космічні проєкти · Вадим Романько</title>
-<meta name="description" content="Книга ТЕІС, проєкти команди Корольова й інтерактивні моделі космічних місій.">
+<title>Space projects · Vadim Romanko</title>
+<meta name="description" content="TEIS, Oases on Mars, Ice Base, Mechazilla, Mars 2027">
+<script>
+const language = (navigator.language || 'en').toLowerCase().split('-')[0];
+const page = ['uk','ru'].includes(language) ? language : 'en';
+location.replace('./'+page+'/index.html'+location.search+location.hash);
+</script>
 <link rel="icon" href="orbit.svg">
 <link rel="stylesheet" href="style.css">
-<header><span><img alt="" width="38" height="38" src="orbit.svg">Вадим Романько</span><a href="https://github.com/romanko">GitHub ↗</a></header>
+<header><span><img alt="" width="38" height="38" src="orbit.svg">Vadim Romanko</span><div aria-label="Language" role="group"><a lang="uk" hreflang="uk" title="Українська" href="uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="en/index.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" title="Русский" href="ru/index.html">RU</a></div></header>
 <main>
 <div class="hero">
-<h1>Космічні<br><em>проєкти</em></h1>
+<h1>Space<br><em>projects</em></h1>
 <svg viewBox="0 0 500 200" aria-hidden="true">
 <defs>
 <radialGradient id="planet" cx=".27" cy=".16" r=".86"><stop stop-color="#ffd49e"/><stop offset=".36" stop-color="#ed8446"/><stop offset=".72" stop-color="#863e32"/><stop offset="1" stop-color="#091322"/></radialGradient>
@@ -26,12 +31,13 @@
 <circle cx="120" cy="133.1" r="5" fill="#97d6ff"/><circle cx="423" cy="83.8" r="3" fill="#fff"/>
 </g></svg>
 </div>
-<nav aria-label="Перелік проєктів">
-<a href="/teis/"><small>01</small><strong>ТЕІС</strong><span>Теорія експансій інформаційних систем</span><b>Книга</b></a>
-<a href="/teis/pdf/ОазисиНаМарсі7.Презентація.pdf"><small>02</small><strong>Оазиси на Марсі</strong><span>Проєкт марсіанських поселень команди Корольова</span><b>PDF · 25 с.</b></a>
-<a href="/teis/pdf/Льодова-база.pdf"><small>03</small><strong>Льодова база</strong><span>Споруди на поверхні й у товщі марсіанського льодовика</span><b>PDF · 20 с.</b></a>
-<a href="/starship-tower-jets/"><small>04</small><strong>Мегазіла</strong><span>Starship Tower Jets — повітряні струмені на захоплювачах вежі</span><b>Модель</b></a>
-<a href="/mars2027/"><small>05</small><strong>Марс 2027</strong><span>Сценарій роботизованої місії Starship до Марса</span><b>Місія</b></a>
+<nav aria-label="Projects">
+<a href="https://romanko.github.io/teis/en/"><small>01</small><strong>TEIS</strong><span>Theory of Expansions of Information Systems</span><b>Book</b></a>
+<a href="https://romanko.github.io/teis/pdf/ОазисиНаМарсі7.Презентація.pdf"><small>02</small><strong>Oases on Mars</strong><span>The Korolyov team’s proposal for settlements on Mars</span><b>PDF · 25 pp. · Ukrainian</b></a>
+<a href="https://romanko.github.io/teis/pdf/Ice-base.pdf"><small>03</small><strong>Ice Base</strong><span>Structures on and beneath the surface of a Martian glacier</span><b>PDF · 19 pp.</b></a>
+<a href="https://romanko.github.io/starship-tower-jets/"><small>04</small><strong>Mechazilla</strong><span>Starship Tower Jets — air jets on the tower’s catch arms</span><b>Model</b></a>
+<a href="https://romanko.github.io/mars2027/"><small>05</small><strong>Mars 2027</strong><span>A proposed robotic Starship mission to Mars</span><b>Mission</b></a>
 </nav>
 </main>
+<footer><a href="https://github.com/romanko">GitHub ↗</a></footer>
 </html>

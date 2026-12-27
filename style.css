@@ -32,3 +32,11 @@ header{padding:16px 0;font-size:15px}
 header img{width:30px;height:30px}
 strong{font-size:clamp(16px,4.4vw,22px)}
 }
+header div{display:flex;gap:4px}
+header div a{padding:8px 11px;line-height:1.2;border-radius:6px;color:#b8cbe1}
+header [aria-current]{background:#233952;color:#ffb078}
+footer{text-align:right;padding:18px 5px 0;font-size:14px;color:#a1d8ff}
+html[lang=ru] h1{font-size:clamp(42px,5.3vw,67px)}
+@media(max-width:780px){html[lang=ru] h1{font-size:7.6vw}}
+@media(max-width:520px){header div{gap:0}header div a{font-size:13px;padding:10px 8px}header span{gap:6px;font-size:14px}}
+@media(max-width:365px){header img{display:none}header div a{padding:10px 6px}nav span{grid-column:2/-1}nav b{grid-column:2/-1;grid-row:3}nav strong{grid-column:2/4}}
