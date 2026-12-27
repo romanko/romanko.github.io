@@ -9,7 +9,7 @@ let def=rad('b',blue)+rad('a',gold)+rad('w',white)+`<radialGradient id="fade"><s
 <g id="gal"><g transform="scale(1 .4)"><image x="-420" y="-420" width="840" height="840" mask="url(#disk)" href="data:image/jpeg;base64,${pic}"/></g>`
 def+=ring(0,0,420,168,pale,1.55,.55)
 def+='</g>'
-const star=(x,y,g,c)=>ring(x,y,34,34,'none',0,1,'url(#'+g+')')+ring(x,y,4.6,4.6,c,2,1,'white')
+const star=(x,y,g,c)=>ring(x,y,g==='w'?17:34,g==='w'?17:34,'none',0,1,'url(#'+g+')')+ring(x,y,4.6,4.6,c,2,1,'white')
 // Parallel projection. x = 0 at the Sun, 30 kly at the Galactic centre.
 // 1 kyr at c = 1 kly. One disk unit is foreshortened by 0.4 in depth.
 const X=539,Y=489,dx=5.9,dy=-2.36,dt=7.7,F=.4,T=30*dt,R=30*Math.hypot(dx,dy/F),H=F*R
@@ -25,14 +25,20 @@ for (const [i,[k,c,g,name]] of places.entries()){
  s+=`<g class="light light${i}">`
  for(const sign of [-1,1]){
   const h=y-sign*T,q=R*Math.sqrt(1-(H/T)**2),z=h+sign*H*H/T
-  s+=`<path d="M${x} ${y}L${x-q} ${z}A${R} ${H} 0 1 ${sign===1?1:0} ${x+q} ${z}Z" fill="url(#cone${i})" stroke="none" opacity="${sign===1?.85:.66}"/>`
+  // The near disk veils the cone wall but leaves its end section visible.
+  const id='depth'+i+(sign>0?'Top':'Bottom')
+  def+=`<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="white"/>`+
+    ring(X,sign>0?Y-T:Y,420,168,'none',0,.58,'black')+
+    ring(x,h,R,H,'none',0,1,'white')+'</mask>'
+  s+=`<g mask="url(#${id})"><path d="M${x} ${y}L${x-q} ${z}A${R} ${H} 0 1 ${sign===1?1:0} ${x+q} ${z}Z" fill="url(#cone${i})" stroke="none" opacity="${sign===1?.85:.66}"/>`
   s+=line(`M${x-q} ${z}L${x} ${y}L${x+q} ${z}`,c,1.7,.8)
-  s+=ring(x,h,R,H,c,2,.85)
+  s+=ring(x,h,R,H,c,2,.85)+'</g>'
  }
  s+='</g>'
 }
 const axis=62,base=933
 // Constant time runs parallel to x. Each shared guide is drawn only once.
+s+='<style>#grid-off:target,.highlight:not(:target){display:none}</style><g id="grid-off">'
 const guide=(d,opacity)=>line(d,white,1.9,opacity,'stroke-dasharray="8 7"')
 for(const [t,k] of [[30,30],[15,15],[0,30],[-30,30]]){
  const [x,y]=pos(k,t)
@@ -42,6 +48,7 @@ for(const k of [0,15,30]){
  const [x,y]=pos(k,k===15?15:30)
  s+=guide(`M${x} ${base+k*dy}V${y}`,k===15?.52:.74)
 }
+s+='</g>'
 for(const t of [-30,0,30]){
  for(let [k,c,g,name] of places){
   let [a,b]=pos(k,t)
@@ -60,7 +67,14 @@ for(let k of [0,15,30]){
  const [x,y]=pos(k,0),h=base+k*dy
  s+=line(`M${x} ${h-7}v14`,white,2)+label(x+5,h+36,''+k,white,24)
 }
-fs.writeFileSync('emblems/01-coordinates.svg',svg(s,def))
+for(const [i,[k,t,c]] of [[0,0,blue],[30,0,gold],[15,15,'#b6f5ff']].entries()){
+ const [x,y]=pos(k,t),h=base+k*dy,v=y+(x-axis)*.4
+ s+=`<g class="highlight" id="event${i}">`+
+   line(`M${axis} ${v}L${x} ${y}V${h}`,c,4,1,'stroke-dasharray="10 5"')+
+   ring(x,y,15,15,c,3)+ring(axis,v,5,5,c,2,1,c)+ring(x,h,5,5,c,2,1,c)+
+   label(27,v+7,''+t,c,24)+label(x+5,h+36,''+k,c,24)+'</g>'
+}
+fs.writeFileSync('emblems/01-interactive.svg' ,svg(s,def))
 const points=require('./peaks.json'),bins=Array.from({length:6},()=>[]),used=new Set()
 for(let [x,y,v] of points){
  if(v<194)break

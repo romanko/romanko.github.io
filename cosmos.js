@@ -20,12 +20,12 @@ function choices(items,action){
  }
 }
 function select(idx){
- panel.querySelectorAll('.choice').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
+ panel.querySelectorAll('.choices .choice').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
 }
 function diagram(event){
- const img=document.querySelector('.emblem').src;
+ const img=baseImage;
  const title=txt('Коли зустрінуться дві цивілізації?','When will two civilizations meet?','Когда встретятся две цивилизации?');
- show(`<div class="figure"><img src="${img}" alt=""><svg viewBox="0 0 1000 1000" aria-hidden="true"><g id="plane" fill="none" stroke-width="4"><ellipse cx="362" cy="559.8" stroke="#5bcaff"/><ellipse cx="539" cy="489" stroke="#ffa34b"/></g><circle id="spot" r="27" stroke-width="4" fill="none"/></svg></div><div class="info"><small>${code==='en'?'DTM':'ДТМ'} 1.3　·　30 kly</small><h2 id="topic">${title}</h2><div class="choices"></div><div id="explain"></div><input aria-label="${txt('Час','Time','Время')} (kyr)" type="range" min="0" max="30" step="1"><div class="metric"></div><p class="note"></p><a href="${img}">${full} ↗</a><a href="https://romanko.github.io/teis/${code}/part-1.html#dtm-1-3">${txt('До книги','Read in TEIS','К книге')} ↗</a></div>`);
+ show(`<div class="figure"><img src="${img}" alt=""><svg viewBox="0 0 1000 1000" aria-hidden="true"><g id="plane" fill="none" stroke-width="4"><ellipse cx="362" cy="559.8" stroke="#5bcaff"/><ellipse cx="539" cy="489" stroke="#ffa34b"/></g><circle id="spot" r="27" stroke-width="4" fill="none"/></svg></div><div class="info"><small>${code==='en'?'DTM':'ДТМ'} 1.3　·　30 kly</small><h2 id="topic">${title}</h2><div class="choices"></div><button class="choice grid-switch" aria-pressed="true">${txt('Координатна сітка','Coordinate grid','Координатная сетка')}</button><div id="explain"></div><input aria-label="${txt('Час','Time','Время')} (kyr)" type="range" min="0" max="30" step="1"><div class="metric"></div><p class="note"></p><a href="${img}">${full} ↗</a><a href="https://romanko.github.io/teis/${code}/part-1.html#dtm-1-3">${txt('До книги','Read in TEIS','К книге')} ↗</a></div>`);
  const slider=panel.querySelector('input'),plane=panel.querySelector('#plane'),spot=panel.querySelector('#spot');
  function display(t){
   slider.value=t;plane.setAttribute('transform','translate(0 '+(-7.7*t)+')');
@@ -34,7 +34,17 @@ function diagram(event){
   panel.querySelector('.metric').textContent=t+' kyr · '+(t===15?'γ':(t<15?txt('проміжок','gap','промежуток'):txt('перекриття','overlap','перекрытие'))+' '+delta+' kly');
   panel.querySelector('.note').textContent=txt('Гранична модель. Обидва фронти стартують одночасно зі швидкістю світла. Нижні конуси показують минуле.','Limiting case. Both fronts start together at light speed. The lower cones show the past.','Предельная модель. Оба фронта стартуют одновременно со скоростью света. Нижние конусы показывают прошлое.');
  }
+ const grid=panel.querySelector('.grid-switch'),map=panel.querySelector('.figure img');
+ let active=event;
+ function redraw(){
+  map.src=img+(grid.getAttribute('aria-pressed')==='true'?'#event'+active:'#grid-off');
+ }
+ grid.onclick=()=>{
+  grid.setAttribute('aria-pressed',grid.getAttribute('aria-pressed')!=='true');
+  redraw();
+ };
  function set(i){
+  active=i;redraw();
   select(i);spot.style.opacity=1;
   const [x,y,c]=[[362,559.8,'#68ceff'],[539,489,'#ffb353'],[450.5,408.9,'#fff']][i];
   spot.setAttribute('cx',x);spot.setAttribute('cy',y);spot.setAttribute('stroke',c);
@@ -48,12 +58,13 @@ function diagram(event){
  choices(['α','β','γ'],set);set(event);
  slider.oninput=()=>{spot.style.opacity=+slider.value===15?1:.25;display(+slider.value)};
 }
+const emblem=document.querySelector('.emblem'),baseImage=emblem.src;
 const hint=document.querySelector('.hint');
 document.querySelectorAll('.hot').forEach((b,i)=>{
  const name=b.getAttribute('aria-label')+' · '+labels[i];
  b.setAttribute('aria-label',name);b.onclick=()=>diagram(i);
- b.onmouseenter=b.onfocus=()=>hint.textContent=name;
- b.onmouseleave=b.onblur=()=>hint.textContent='';
+ b.onmouseenter=b.onfocus=()=>{hint.textContent=name;emblem.src=baseImage+'#event'+i};
+ b.onmouseleave=b.onblur=()=>{hint.textContent='';emblem.src=baseImage};
 });
 document.querySelector('.open-map').onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();diagram(2)}};
 document.querySelector('.origin button').onclick=()=>{

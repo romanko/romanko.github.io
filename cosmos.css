@@ -8,7 +8,7 @@
 .gamma{left:45.05%;top:40.89%;color:white}
 .hot:after{content:'';left:50%;top:50%;width:38%;height:38%;border-radius:50%;border:1px solid;opacity:.25;transition:.25s}
 .hot:is(:hover,:focus-visible):after{opacity:1;box-shadow:0 0 16px currentColor,inset 0 0 8px currentColor;scale:1.07}
-.hint{display:none;pointer-events:none;top:28%;left:50%;white-space:nowrap;color:white;padding:6px 11px;border-radius:7px;font:500 14px system-ui;background:#071224ed;border:1px solid #7892b5}
+.hint{display:none;pointer-events:none;top:6%;left:50%;white-space:nowrap;color:white;padding:6px 11px;border-radius:7px;font:500 14px system-ui;background:#071224ed;border:1px solid #7892b5}
 .hint:not(:empty){display:block}
 .portal nav{background:#061020d9}
 .origin{display:grid;place-items:center;height:66px;margin-bottom:-7px}
@@ -74,3 +74,7 @@ html.portal:before,html.portal:after{display:none}
 .portal footer{padding-bottom:8px}
 @media(max-width:780px){.identity p{font-size:14px;margin-top:13px}.portal .identity h1{font-size:11vw}.identity h2{font-size:3.8vw}}
 @media(max-width:530px){.identity{max-width:100%;text-align:center;padding:0}.portal .identity h1{font-size:17vw}.identity h2{font-size:22px;margin-top:8px}.identity p{font-size:14px;margin:8px auto 0}.portal .diagram{width:85%;margin:3px 0}.portal .hero{gap:0}.portal nav a{padding-block:10px}}
+dialog,.hint,.identity p{color:#bfd1e6}
+.grid-switch{margin-top:10px;font-size:14px}
+.grid-switch:before{content:'○ ';display:inline-block;width:1.4em}
+.grid-switch[aria-pressed=true]:before{content:'✓ '}
