@@ -7,8 +7,7 @@ const label=(x,y,t,c=white,size=23)=>`<text x="${x}" y="${y}" text-anchor="middl
 const rad=(id,c)=>`<radialGradient id="${id}"><stop stop-color="#fff"/><stop offset=".12" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`
 let def=rad('b',blue)+rad('a',gold)+rad('w',white)+`<radialGradient id="fade"><stop stop-color="white"/><stop offset=".60" stop-color="#c8c8c8"/><stop offset=".92" stop-color="#454545"/><stop offset="1" stop-color="black"/></radialGradient><mask id="disk"><circle r="420" fill="url(#fade)"/></mask>
 <g id="gal"><g transform="scale(1 .4)"><image x="-420" y="-420" width="840" height="840" mask="url(#disk)" href="data:image/jpeg;base64,${pic}"/></g>`
-for(let r of [105,210,315,420])def+=ring(0,0,r,r*.4,pale,r===420?1.55:1,r===420?.65:.31)
-for(let i=0;i<12;i++){let a=i*Math.PI/6;def+=line(`M0 0L${420*Math.cos(a)} ${168*Math.sin(a)}`,pale,.9,.31,'stroke-dasharray="4 5"')}
+def+=ring(0,0,420,168,pale,1.55,.55)
 def+='</g>'
 const star=(x,y,g,c)=>ring(x,y,34,34,'none',0,1,'url(#'+g+')')+ring(x,y,4.6,4.6,c,2,1,'white')
 // Parallel projection. x = 0 at the Sun, 30 kly at the Galactic centre.
@@ -26,8 +25,9 @@ for (const [i,[k,c,g,name]] of places.entries()){
  s+=`<g class="light light${i}">`
  for(const sign of [-1,1]){
   const h=y-sign*T,q=R*Math.sqrt(1-(H/T)**2),z=h+sign*H*H/T
-  s+=`<path d="M${x} ${y}L${x-q} ${z}A${R} ${H} 0 0 ${sign===1?1:0} ${x+q} ${z}Z" fill="url(#cone${i})" stroke="${c}" stroke-width="1.7" opacity="${sign===1?.85:.66}"/>`
-  s+=ring(x,h,R,H,c,2.1,.9,i?'#ff98362e':'#40b6ff36')
+  s+=`<path d="M${x} ${y}L${x-q} ${z}A${R} ${H} 0 1 ${sign===1?1:0} ${x+q} ${z}Z" fill="url(#cone${i})" stroke="none" opacity="${sign===1?.85:.66}"/>`
+  s+=line(`M${x-q} ${z}L${x} ${y}L${x+q} ${z}`,c,1.7,.8)
+  s+=ring(x,h,R,H,c,2,.85)
  }
  s+='</g>'
 }
@@ -47,13 +47,12 @@ s+=line('M62 952V115m-7 14 7 -14 7 14M242 981L872 729m-17 -1 17 1 -11 12',pale,2
 for(let v of [-30,-15,0,15,30]){
  const [x,y]=pos(v===15?15:0,v),height=y+(x-axis)*.4
  s+=line(`M55 ${height}h14`,white,2)+label(27,height+7,String(v).replace('-','−'),white,21)
- s+=line(`M62 ${height}L${x} ${y}`,pale,1.2,.65,'stroke-dasharray="5 5"')
 }
 for(let k of [0,15,30]){
  const [x,y]=pos(k,0),h=base+k*dy
- s+=line(`M${x} ${h-7}v14`,white,2)+label(x+5,h+33,''+k,white,24)+line(`M${x} ${h-8}V${y}`,pale,1.2,.67,'stroke-dasharray="6 5"')
+ s+=line(`M${x} ${h-7}v14`,white,2)+label(x+5,h+33,''+k,white,24)
 }
-fs.writeFileSync('emblems/01-projection.svg',svg(s,def))
+fs.writeFileSync('emblems/01-clean.svg',svg(s,def))
 const points=require('./peaks.json'),bins=Array.from({length:6},()=>[]),used=new Set()
 for(let [x,y,v] of points){
  if(v<194)break
