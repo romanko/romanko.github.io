@@ -31,9 +31,18 @@ for (const [i,[k,c,g,name]] of places.entries()){
  }
  s+='</g>'
 }
+const axis=62,base=933
+// Constant time runs parallel to x. Each shared guide is drawn only once.
+const guide=(d,opacity)=>line(d,white,1.9,opacity,'stroke-dasharray="8 7"')
+for(const [t,k] of [[30,30],[15,15],[0,30],[-30,30]]){
+ const [x,y]=pos(k,t)
+ s+=guide(`M${axis} ${y+(x-axis)*.4}L${x} ${y}`,t===15?.52:.74)
+}
+for(const k of [0,15,30]){
+ const [x,y]=pos(k,k===15?15:30)
+ s+=guide(`M${x} ${base+k*dy}V${y}`,k===15?.52:.74)
+}
 for(const t of [-30,0,30]){
- let [x,y]=pos(0,t)
- s+=line(`M${x-63} ${y+25.2}l504 -201.6`,white,1.3,.72)
  for(let [k,c,g,name] of places){
   let [a,b]=pos(k,t)
   s+=label(a+(k?31:-31),b-11,name+(t===30?'′':t===-30?'″':''),c,29)
@@ -42,17 +51,16 @@ for(const t of [-30,0,30]){
 }
 let [gx,gy]=pos(15,15)
 s+='<g class="contact">'+star(gx,gy,'w',white)+label(gx+24,gy-16,'γ',white,28)+'</g>'
-const axis=62,base=933
 s+=line('M62 952V115m-7 14 7 -14 7 14M242 981L872 729m-17 -1 17 1 -11 12',pale,2)+label(66,84,'t, kyr')+label(921,734,'x, kly')
 for(let v of [-30,-15,0,15,30]){
  const [x,y]=pos(v===15?15:0,v),height=y+(x-axis)*.4
- s+=line(`M55 ${height}h14`,white,2)+label(27,height+7,String(v).replace('-','−'),white,21)
+ s+=line(`M55 ${height}h14`,white,2)+label(27,height+7,String(v).replace('-','−'),white,24)
 }
 for(let k of [0,15,30]){
  const [x,y]=pos(k,0),h=base+k*dy
- s+=line(`M${x} ${h-7}v14`,white,2)+label(x+5,h+33,''+k,white,24)
+ s+=line(`M${x} ${h-7}v14`,white,2)+label(x+5,h+36,''+k,white,24)
 }
-fs.writeFileSync('emblems/01-clean.svg',svg(s,def))
+fs.writeFileSync('emblems/01-coordinates.svg',svg(s,def))
 const points=require('./peaks.json'),bins=Array.from({length:6},()=>[]),used=new Set()
 for(let [x,y,v] of points){
  if(v<194)break
