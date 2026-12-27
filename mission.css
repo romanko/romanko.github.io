@@ -39,3 +39,11 @@ footer>a{white-space:nowrap}
 .art img{mask-image:radial-gradient(ellipse 58% 62%,black 53%,transparent 99%)}
 @media(max-width:520px){.mission em{display:block}.archive nav strong{grid-column:2;overflow-wrap:anywhere}.archive nav b{grid-column:3}.archive nav a{grid-template-columns:26px minmax(0,1fr) auto}.archive .mission{margin-bottom:18px}}
 footer small a:last-child{white-space:normal}
+html.mechazilla,html.mars-2027{background:#000;--mist:#305377}
+html.mars-2027{--mist:#673e32}
+.mechazilla .mission em{display:inline}
+.archive .scope{max-width:78ch;margin:8px 0 12px;line-height:1.6}
+.launch{display:inline-block;border:1px solid #6ecaff88;background:#0c2337aa;border-radius:6px;padding:10px 15px;margin:18px 0 0;color:#9cdaff;font-weight:600}
+.launch:hover{border-color:currentColor}
+@media(min-width:781px){.mechazilla .archive .mission h1,.mechazilla:lang(ru) .archive .mission h1{font-size:clamp(40px,5.4vw,68px)}}
+@media(max-width:420px){.archive nav strong{overflow-wrap:anywhere}.archive nav b{font-size:10px}}
