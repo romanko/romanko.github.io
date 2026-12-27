@@ -113,3 +113,14 @@ html.portal:before{
 .portal br{display:none}.portal em:before{content:' '}
 .portal nav a{padding-block:11px}
 }
+.archive .mission{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:5%;margin:32px 0}
+.archive .mission h1{margin:10px 0 16px;font-size:clamp(32px,4vw,56px)}
+.archive .mission p{font-size:17px;line-height:1.6}
+.mission img{display:block;width:100%;border-radius:10px}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,44%),1fr));gap:12px}
+.plates img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#060e1a;border-radius:6px}
+.plates a{font-size:13px;line-height:2;color:#b8e0ff}
+.plates a:hover,.archive .ref:hover{color:#ffb277}
+.archive nav,.archive .ref{background:#060e1ab8}
+.archive .ref{padding:9px 12px;margin:2px 3px 2px 0;border-radius:5px}
+@media(max-width:780px){.archive .mission{display:flex;flex-direction:column;align-items:start;gap:20px}.archive .mission p{font-size:16px}.archive nav a{grid-template-columns:26px 1fr auto;gap:6px}.archive nav a:after{display:none}.archive nav span{grid-column:2/-1}.archive nav b{grid-column:3;grid-row:1}}
