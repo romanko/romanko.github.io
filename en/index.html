@@ -7,10 +7,17 @@
 
 <link rel="icon" href="../emblems/03-symbol.svg">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../cosmos.css">
 <header><span><img alt="" width="38" height="38" src="../emblems/03-symbol.svg">Vadim Romanko</span><div aria-label="Language" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/index.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/index.html">RU</a></div></header>
 <main>
 <div class="hero">
-<h1>Space<br><em>projects</em></h1><a class="diagram" href="../emblems/01-science.png" title="DTM 1.3. Two civilizations expanding in the Milky Way"><img class="emblem" alt="DTM 1.3. Two civilizations expanding in the Milky Way" src="../emblems/01-science.svg"></a>
+<h1>Space<br><em>projects</em></h1><div class="diagram" role="group" aria-label="Two civilizations expanding in the Milky Way">
+ <a class="open-map" href="../emblems/01-projection.svg" aria-label="Open DTM 1.3"><img class="emblem" src="../emblems/01-projection.svg" alt="Two civilizations expanding in the Milky Way"></a>
+ <button class="hot alpha" data-event="0" aria-label="α · 0 kly"></button>
+ <button class="hot beta" data-event="1" aria-label="β · 30 kly"></button>
+ <button class="hot gamma" data-event="2" aria-label="γ · 15 kyr"></button>
+ <output class="hint"></output>
+</div>
 
 </div>
 <nav aria-label="Projects">
@@ -21,5 +28,7 @@
 <a href="https://romanko.github.io/mars2027/"><small>05</small><strong>Mars 2027</strong><span>A proposed robotic Starship mission to Mars</span><b>Mission</b></a>
 </nav>
 </main>
-<footer><small><a id="credit" href="https://www.eso.org/public/images/eso1339g/">NASA/JPL-Caltech/ESO/R. Hurt</a> · <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a> · <a href="https://www.eso.org/public/outreach/copyright/">CC BY 4.0</a></small><a href="https://github.com/romanko">GitHub ↗</a></footer>
-</html>
+<div class="origin"><button aria-label="Evolution of the universe · 13.8 Gyr" aria-haspopup="dialog"><i></i><span>13.8 Gyr</span></button></div>
+<footer><small><a id="credit" href="https://www.eso.org/public/images/eso1339g/">NASA/JPL-Caltech/ESO/R. Hurt</a> · <a href="https://www.eso.org/public/outreach/copyright/">CC BY 4.0</a> · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/">Springel et al. (2005)</a></small><a href="https://github.com/romanko">GitHub ↗</a></footer>
+<dialog id="explorer" aria-labelledby="topic"><button class="close" aria-label="Close" autofocus>×</button><div id="panel"></div></dialog>
+<script src="../cosmos.js"></script></html>
