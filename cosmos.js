@@ -78,3 +78,11 @@ document.querySelector('.origin button').onclick=()=>{
 modal.querySelector('.close').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 modal.onclose=()=>{if(modal.open)return;panel.replaceChildren();hint.textContent=''};
+
+// Keep the cone centered on the origin, including mobile layouts.
+const skyBox=document.querySelector('.sky');
+new ResizeObserver(()=>{
+ const {width,height}=skyBox.getBoundingClientRect();
+ const angle=Math.atan(width*.46/height)*180/Math.PI;
+ skyBox.style.setProperty('--arc',angle+'deg');
+}).observe(skyBox);
