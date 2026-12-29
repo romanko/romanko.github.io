@@ -7,7 +7,7 @@
 
 <link rel="icon" href="../emblems/03-symbol.svg">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../cosmos.css">
+<link rel="stylesheet" href="../cosmos.css?v=axis1">
 <div class="history">
 <div class="sky" aria-hidden="true"><div class="epoch early"></div><div class="epoch threads"></div><div class="epoch knots"></div><div class="epoch web"></div><div class="lights"></div></div>
 <header><span><img alt="" width="38" height="38" src="../emblems/03-symbol.svg">Vadym Romanko</span><div aria-label="Language" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/index.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/index.html">RU</a></div></header>
@@ -19,6 +19,8 @@
  <button class="hot alpha" data-event="0" aria-label="α · 0 kly"></button>
  <button class="hot beta" data-event="1" aria-label="β · 30 kly"></button>
  <button class="hot gamma" data-event="2" aria-label="γ · 15 kyr"></button>
+ <button class="is-bang" aria-expanded="false" aria-controls="is-note" aria-describedby="is-note" aria-label="0 · IS Bang">IS Bang</button>
+ <div id="is-note" hidden><strong lang="en">Information Systems Bang</strong>The beginning of the interstellar expansion of our civilization’s information systems.</div>
  <output class="hint"></output>
 </div>
 
@@ -31,8 +33,9 @@
 <a href="https://romanko.github.io/mars2027/?lang=en"><small>05</small><strong>Mars 2027</strong><span>A proposed robotic Starship mission to Mars</span><b>Mission</b></a>
 </nav>
 </main>
-<div class="origin"><button aria-label="Evolution of the universe · 13.8 Gyr" aria-haspopup="dialog"><i></i><span>13.8 Gyr</span></button></div>
+<svg class="time-axis" aria-hidden="true"><defs><linearGradient id="epochs" x2="0" y2="1"><stop stop-color="#76ceff"/><stop offset="1" stop-color="#ffb667"/></linearGradient></defs><path class="past"/><path class="break"/></svg>
+<div class="origin"><button aria-label="Big Bang · −13.8 Gyr" aria-haspopup="dialog"><i></i><span>−13.8 Gyr</span><span>Big Bang</span></button></div>
 </div>
 <footer><small><a id="credit" href="https://www.eso.org/public/images/eso1339g/">NASA/JPL-Caltech/ESO/R. Hurt</a> · <a href="https://www.eso.org/public/outreach/copyright/">CC BY 4.0</a> · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/">Springel et al. (2005)</a></small><a href="https://github.com/romanko">GitHub ↗</a></footer>
 <dialog id="explorer" aria-labelledby="topic"><button class="close" aria-label="Close" autofocus>×</button><div id="panel"></div></dialog>
-<script src="../cosmos.js"></script></html>
+<script src="../cosmos.js?v=axis1"></script></html>

@@ -107,3 +107,37 @@ modal.addEventListener('close',()=>{
  if(location.hash==='#dtm') history.replaceState(null,'',location.pathname+location.search);
 });
 openDiagramLink();
+
+// Carry the model's time axis across the jump from kyr to Gyr.
+const axis=document.querySelector('.time-axis');
+const origin=document.querySelector('.origin button');
+const marker=document.querySelector('.is-bang');
+const note=document.querySelector('#is-note');
+function traceTime(){
+ const box=axis.getBoundingClientRect(), map=emblem.getBoundingClientRect();
+ const end=origin.getBoundingClientRect();
+ const x=map.left-box.left+map.width*.062, y=map.top-box.top+map.height*.952;
+ const ex=end.left-box.left+end.width/2, ey=end.top-box.top+end.height/2;
+ const split=y+19;
+ let path='M'+x+' '+(split+8);
+ if(matchMedia('(max-width:530px)').matches){
+  const nav=document.querySelector('nav').getBoundingClientRect();
+  const gutter=nav.left-box.left+32, bottom=nav.bottom-box.top;
+  path+=' L'+gutter+' '+(nav.top-box.top+6)+' V'+bottom;
+ }
+ axis.querySelector('.past').setAttribute('d', 'M'+x+' '+y+'v11 '+path+' L'+ex+' '+ey);
+ axis.querySelector('.break').setAttribute('d','M'+(x-6)+' '+split+'l12 -6m-12 12l12 -6');
+}
+const layoutWatch=new ResizeObserver(traceTime);
+[axis.parentElement,emblem,document.querySelector('nav')].forEach(el=>layoutWatch.observe(el));
+function explainBang(open){
+ note.hidden=!open;
+ marker.setAttribute('aria-expanded',String(open));
+}
+marker.addEventListener('focus',()=>{if(marker.matches(':focus-visible'))explainBang(true)});
+marker.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')explainBang(true)});
+marker.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')explainBang(false)});
+marker.addEventListener('click',e=>explainBang(e.pointerType==='mouse'||note.hidden));
+marker.addEventListener('blur',()=>explainBang(false));
+document.addEventListener('pointerdown',e=>{if(!marker.contains(e.target)&&!note.contains(e.target))explainBang(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')explainBang(false)});

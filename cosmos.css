@@ -16,7 +16,7 @@
 .origin button:before,.origin button:after{content:'';position:absolute;inset:30px 0;background:linear-gradient(90deg,transparent,#ffe4ac,transparent);transform:scaleY(.55)}
 .origin button:after{transform:rotate(90deg) scale(.43,.55)}
 .origin i{position:absolute;inset:24px;border:1px solid #ffc668;border-radius:50%;animation:wave 3.8s ease-out infinite}
-@keyframes wave{0%{opacity:.83;transform:scale(.4)}75%,100%{opacity:0;transform:scale(3.3)}}
+@keyframes wave{0%{opacity:.83;transform:scale(.4)}75%,100%{opacity:0;transform:scale(2.15)}}
 .origin span{position:absolute;left:96%;top:31%;white-space:nowrap;color:#ffdc9e;opacity:0;transition:.25s;font-size:15px}
 .origin button:is(:hover,:focus-visible) span{opacity:1}
 .portal footer{padding-top:0}
@@ -78,3 +78,42 @@ dialog,.hint,.identity p{color:#bfd1e6}
 .grid-switch{margin-top:10px;font-size:14px}
 .grid-switch:before{content:'○ ';display:inline-block;width:1.4em}
 .grid-switch[aria-pressed=true]:before{content:'✓ '}
+
+/* The t axis is at x=62 in the 1000-unit diagram. */
+.portal .hero{z-index:1;padding-bottom:22px;gap:0}
+.portal .diagram{margin-right:calc(50% - min(45.024%,420.224px))}
+.time-axis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+.past{stroke:url(#epochs);stroke-width:1.4;stroke-dasharray:4 5;opacity:.82}
+.break{stroke:#98d8ff;stroke-width:1.6;stroke-linecap:round}
+.is-bang{position:absolute;top:67.98%;right:100%;transform:translateY(-50%);padding:11px 5px;border:0;background:none;color:#76d6ff;cursor:pointer;white-space:nowrap;font:600 15px system-ui;text-shadow:0 1px 5px #000}
+.is-bang:hover,.is-bang[aria-expanded=true]{color:#c4efff}
+.is-bang::after{content:"";position:absolute;left:calc(100% + 6.2cqw);top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:#85deff;box-shadow:0 0 9px #42bdff}
+.diagram{container-type:inline-size}
+#is-note{position:absolute;bottom:calc(32.02% + 24px);left:0;transform:translateX(-50%);width:min(306px,85vw);padding:14px 17px;background:#071323f7;border:1px solid #598ab2;border-radius:8px;font-size:15px;line-height:1.45;box-shadow:0 8px 24px #0008}
+#is-note strong{display:block;color:#83d5ff;font-size:16px;margin-bottom:5px}
+.portal .origin span{opacity:1;top:50%;transform:translateY(-50%);left:auto;right:96%;font:500 15px system-ui;color:#ffbe78}
+.portal .origin span+span{left:96%;right:auto}
+.portal .origin button:is(:hover,:focus-visible) span{color:#ffedce}
+@media(min-width:531px){
+ .portal .identity{max-width:calc(50% - 90px)}
+ .portal .diagram{flex-shrink:0;width:min(48%,448px)}
+ .portal nav a{grid-template-columns:32px calc(50% - 78px) 1fr auto 21px;gap:15px}
+ .portal nav span{padding-left:42px}
+}
+@media(min-width:531px) and (max-width:780px){
+ .portal nav a{grid-template-columns:24px calc(50% - 52px) 1fr 20px;gap:3px 10px}
+ .portal nav b{grid-area:2/2}
+ .portal nav span{grid-area:1/3/3/4;padding-left:28px}
+ .portal nav a:after{grid-area:1/4/3/5}
+}
+@media(max-width:530px){
+ .portal .diagram{margin:3px 0}
+ .portal .hero{padding-bottom:22px}
+ .is-bang{left:8%;right:auto;font-size:13px;text-shadow:0 1px 3px #000,0 0 4px #020813,0 0 8px #020813}
+ .is-bang::after{left:-1.8cqw}
+ #is-note{left:50%}
+ .portal nav a{column-gap:20px;padding-inline:0}
+ .portal nav a:after{margin-left:-6px}
+ .portal .origin{margin-top:24px}
+ .portal .origin span{font-size:13px}
+}
