@@ -20,6 +20,8 @@ for (let [i,[k,c,g]] of places.entries())def+=`<linearGradient id="cone${i}">${[
 for(const t of [-30,0,30]){
  s+=`<use href="#gal" transform="translate(${X} ${Y-t*dt})"/>`
 }
+// Named SVG view used on hover and keyboard focus in the portal.
+s+='<style>#illuminate:target ~ .light{filter:brightness(1.2) saturate(1.09)}#illuminate:target ~ .light :is(ellipse,.rim){stroke-width:3.4}</style><g id="illuminate"/>'
 for (const [i,[k,c,g,name]] of places.entries()){
  const [x,y]=pos(k,0)
  s+=`<g class="light light${i}">`
@@ -32,7 +34,14 @@ for (const [i,[k,c,g,name]] of places.entries()){
     ring(x,h,R,H,'none',0,1,'white')+'</mask>'
   s+=`<g mask="url(#${id})"><path d="M${x} ${y}L${x-q} ${z}A${R} ${H} 0 1 ${sign===1?1:0} ${x+q} ${z}Z" fill="url(#cone${i})" stroke="none" opacity="${sign===1?.85:.66}"/>`
   s+=line(`M${x-q} ${z}L${x} ${y}L${x+q} ${z}`,c,1.7,.8)
-  s+=ring(x,h,R,H,c,2,.85)+'</g>'
+  if(sign>0) s+=ring(x,h,R,H,c,2,.85)
+  else {
+   // The two tangencies separate the visible rim from the hidden rear arc.
+   const rim = 'M'+(x-q)+' '+z+' A'+R+' '+H
+   s+=line(rim+' 0 1 0 '+(x+q)+' '+z,c,2,.85,'class="rim"')
+   s+=line(rim+' 0 0 1 '+(x+q)+' '+z,c,2,.64,'class="rim rear" stroke-dasharray="7 10" stroke-linecap="round"')
+  }
+  s+='</g>'
  }
  s+='</g>'
 }

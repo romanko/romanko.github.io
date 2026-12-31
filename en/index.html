@@ -4,18 +4,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEIS · Korolyov’s Team</title>
 <meta name="description" content="TEIS, Oases on Mars, Ice Base, Mechazilla, Mars 2027">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="TEIS · Korolyov’s Team">
+<meta property="og:description" content="TEIS, Oases on Mars, Ice Base, Mechazilla, Mars 2027">
+<meta property="og:url" content="https://romanko.github.io/en/">
+<meta property="og:image" content="https://romanko.github.io/images/share/teis-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TEIS · Korolyov’s Team. A diagram of two civilizations meeting in the Milky Way.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEIS · Korolyov’s Team">
+<meta name="twitter:description" content="TEIS, Oases on Mars, Ice Base, Mechazilla, Mars 2027">
+<meta name="twitter:image" content="https://romanko.github.io/images/share/teis-en.jpg">
+<meta name="twitter:image:alt" content="TEIS · Korolyov’s Team. A diagram of two civilizations meeting in the Milky Way.">
 
-<link rel="icon" href="../emblems/03-symbol.svg">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../cosmos.css?v=axis1">
+<link rel="icon" href="../emblems/03-orbits.svg?v=shade1">
+<link rel="stylesheet" href="../style.css?v=orbit2">
+<link rel="stylesheet" href="../cosmos.css?v=grey1">
 <div class="history">
 <div class="sky" aria-hidden="true"><div class="epoch early"></div><div class="epoch threads"></div><div class="epoch knots"></div><div class="epoch web"></div><div class="lights"></div></div>
-<header><span><img alt="" width="38" height="38" src="../emblems/03-symbol.svg">Vadym Romanko</span><div aria-label="Language" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/index.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/index.html">RU</a></div></header>
+<script src="../language.js"></script>
+<header><span><img alt="" width="46" height="46" src="../emblems/03-orbits.svg?v=shade1">Vadym Romanko</span><div aria-label="Language" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/index.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/index.html">RU</a></div></header>
 <main>
 <div class="hero">
-<div class="identity"><h1 aria-label="TEIS"><span>TE</span><em>IS</em></h1>
+<div class="identity"><h1>TEIS</h1>
 <h2>Korolyov’s Team</h2><p>The future belongs to those who expand.</p></div><div class="diagram" role="group" aria-label="Two civilizations expanding in the Milky Way">
- <a class="open-map" href="../emblems/01-interactive.svg" aria-label="Open DTM 1.3"><img class="emblem" src="../emblems/01-interactive.svg" alt="Two civilizations expanding in the Milky Way"></a>
+ <a class="open-map" href="#dtm" aria-controls="dtm" aria-expanded="false" aria-label="Open DTM 1.3"><img class="emblem" src="../emblems/01-interactive.svg" alt="Two civilizations expanding in the Milky Way"></a>
  <button class="hot alpha" data-event="0" aria-label="α · 0 kly"></button>
  <button class="hot beta" data-event="1" aria-label="β · 30 kly"></button>
  <button class="hot gamma" data-event="2" aria-label="γ · 15 kyr"></button>
@@ -23,19 +38,26 @@
  <div id="is-note" hidden><strong lang="en">Information Systems Bang</strong>The beginning of the interstellar expansion of our civilization’s information systems.</div>
  <output class="hint"></output>
 </div>
+<section id="dtm" aria-labelledby="model-title" hidden>
+<button type="button" class="close" aria-label="Collapse diagram">×</button>
+<div id="model"></div></section>
 
 </div>
-<nav aria-label="Projects">
-<a href="https://romanko.github.io/teis/en/"><small>01</small><strong>TEIS</strong><span>Theory of Expansions of Information Systems</span><b>Book</b></a>
-<a href="oases.html"><small>02</small><strong>Oases on Mars</strong><span>The Korolyov team’s proposal for settlements on Mars</span><b>Materials</b></a>
-<a href="ice-base.html"><small>03</small><strong>Ice Base</strong><span>Structures on and beneath the surface of a Martian glacier</span><b>Materials</b></a>
-<a href="mechazilla.html"><small>04</small><strong>Mechazilla</strong><span>Starship Tower Jets — air jets on the tower’s catch arms</span><b>Model</b></a>
-<a href="https://romanko.github.io/mars2027/?lang=en"><small>05</small><strong>Mars 2027</strong><span>A proposed robotic Starship mission to Mars</span><b>Mission</b></a>
+<nav id="projects" aria-label="Projects">
+<div class="book-entry"><small>01</small><strong><a class="read-book" href="https://romanko.github.io/teis/en/">TEIS</a><span class="stamp">2015 · v2.12</span></strong><div class="book-desc">Theory of Expansions of Information Systems<div class="book-links"><a href="https://web.archive.org/web/20160822061909/http://teis.space/" target="_blank" rel="noopener">teis.space · 2016</a><a href="https://www.lulu.com/shop/vadim-romanko/теория-экспансий-информационных-систем/ebook/product-22564272.html" target="_blank" rel="noopener">Lulu · ISBN 9781329898219</a><a href="https://github.com/romanko/teis" target="_blank" rel="noopener" title="romanko/teis">GitHub</a></div></div><b>Book</b></div>
+<a href="oases.html"><small>02</small><strong>Oases on Mars<span class="stamp">2020</span></strong><span>The Korolyov team’s proposal for settlements on Mars</span><b>Materials</b></a>
+<a href="ice-base.html"><small>03</small><strong>Ice Base<span class="stamp">2022</span></strong><span>Structures on and beneath the surface of a Martian glacier</span><b>Materials</b></a>
+<a href="mechazilla.html"><small>04</small><strong>Mechazilla<span class="stamp">2026 · MAS 3.4</span></strong><span>How air jets adjust Starship’s position before capture</span><b>Overview</b></a>
+<a href="mars-2027.html"><small>05</small><strong>Mars 2027<span class="stamp">2026 · v4.3</span></strong><span>A proposed robotic Starship mission to Mars</span><b>Mission</b></a>
 </nav>
 </main>
 <svg class="time-axis" aria-hidden="true"><defs><linearGradient id="epochs" x2="0" y2="1"><stop stop-color="#76ceff"/><stop offset="1" stop-color="#ffb667"/></linearGradient></defs><path class="past"/><path class="break"/></svg>
-<div class="origin"><button aria-label="Big Bang · −13.8 Gyr" aria-haspopup="dialog"><i></i><span>−13.8 Gyr</span><span>Big Bang</span></button></div>
+<div class="origin"><button aria-label="Big Bang · −13.8 Gyr" aria-haspopup="dialog"><i></i><span>−13.8 Gyr</span><span>Big Bang</span></button><a href="https://github.com/romanko/romanko.github.io" target="_blank" rel="noopener" title="romanko/romanko.github.io" class="portal-repo" aria-label="GitHub · romanko.github.io"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-4 1-4-2-6-3m12 6v-4c0-1-.2-1.6-.8-2 3.5-.4 6.3-1.8 6.3-6 0-1.4-.5-2.7-1.5-3.6.3-1.2.3-2.4-.1-3.4-1.5 0-3.2.9-4.1 1.5a12 12 0 0 0-5.6 0C8.3 2.9 6.6 2 5.1 2c-.4 1-.4 2.2-.1 3.4A5 5 0 0 0 3.5 9c0 4.2 2.8 5.6 6.3 6-.6.4-.8 1-.8 2v2"/></svg>GitHub</a></div>
 </div>
-<footer><small><a id="credit" href="https://www.eso.org/public/images/eso1339g/">NASA/JPL-Caltech/ESO/R. Hurt</a> · <a href="https://www.eso.org/public/outreach/copyright/">CC BY 4.0</a> · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/">Springel et al. (2005)</a></small><a href="https://github.com/romanko">GitHub ↗</a></footer>
+<footer class="credits">
+<a id="credit" href="https://www.eso.org/public/images/eso1339g/" target="_blank" rel="noopener" title="Galactic disks · adapted illustration"><span>Galactic disks · adapted illustration · </span>NASA/JPL-Caltech/ESO/R. Hurt</a> ·
+<a href="https://www.eso.org/public/outreach/copyright/" target="_blank" rel="noopener">CC BY 4.0</a> ·
+<a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/" target="_blank" rel="noopener" title="Cosmic web · Millennium Simulation"><span>Cosmic web · Millennium Simulation · </span>Springel et al. (2005)</a>
+</footer>
 <dialog id="explorer" aria-labelledby="topic"><button class="close" aria-label="Close" autofocus>×</button><div id="panel"></div></dialog>
-<script src="../cosmos.js?v=axis1"></script></html>
+<script src="../cosmos.js?v=orbit2"></script></html>

@@ -4,18 +4,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEIS · Команда Королёва</title>
 <meta name="description" content="ТЭИС, Оазисы на Марсе, Ледовая база, Мегазилла, Марс 2027">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="TEIS · Команда Королёва">
+<meta property="og:description" content="ТЭИС, Оазисы на Марсе, Ледовая база, Мегазилла, Марс 2027">
+<meta property="og:url" content="https://romanko.github.io/ru/">
+<meta property="og:image" content="https://romanko.github.io/images/share/teis-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ТЭИС · Команда Королёва. Диаграмма встречи двух цивилизаций в Галактике.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEIS · Команда Королёва">
+<meta name="twitter:description" content="ТЭИС, Оазисы на Марсе, Ледовая база, Мегазилла, Марс 2027">
+<meta name="twitter:image" content="https://romanko.github.io/images/share/teis-ru.jpg">
+<meta name="twitter:image:alt" content="ТЭИС · Команда Королёва. Диаграмма встречи двух цивилизаций в Галактике.">
 
-<link rel="icon" href="../emblems/03-symbol.svg">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../cosmos.css?v=axis1">
+<link rel="icon" href="../emblems/03-orbits.svg?v=shade1">
+<link rel="stylesheet" href="../style.css?v=orbit2">
+<link rel="stylesheet" href="../cosmos.css?v=grey1">
 <div class="history">
 <div class="sky" aria-hidden="true"><div class="epoch early"></div><div class="epoch threads"></div><div class="epoch knots"></div><div class="epoch web"></div><div class="lights"></div></div>
-<header><span><img alt="" width="38" height="38" src="../emblems/03-symbol.svg">Вадим Романько</span><div aria-label="Язык" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/index.html">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/index.html" aria-current="page">RU</a></div></header>
+<script src="../language.js"></script>
+<header><span><img alt="" width="46" height="46" src="../emblems/03-orbits.svg?v=shade1">Вадим Романько</span><div aria-label="Язык" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/index.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/index.html">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/index.html" aria-current="page">RU</a></div></header>
 <main>
 <div class="hero">
-<div class="identity"><h1 aria-label="TEIS"><span>TE</span><em>IS</em></h1>
+<div class="identity"><h1>TEIS</h1>
 <h2>Команда Королёва</h2><p>Будущее принадлежит тем, кто развивается.</p></div><div class="diagram" role="group" aria-label="Столкновение экспансий двух цивилизаций">
- <a class="open-map" href="../emblems/01-interactive.svg" aria-label="Открыть ДТМ 1.3"><img class="emblem" src="../emblems/01-interactive.svg" alt="Столкновение экспансий двух цивилизаций"></a>
+ <a class="open-map" href="#dtm" aria-controls="dtm" aria-expanded="false" aria-label="Открыть ДТМ 1.3"><img class="emblem" src="../emblems/01-interactive.svg" alt="Столкновение экспансий двух цивилизаций"></a>
  <button class="hot alpha" data-event="0" aria-label="α · 0 kly"></button>
  <button class="hot beta" data-event="1" aria-label="β · 30 kly"></button>
  <button class="hot gamma" data-event="2" aria-label="γ · 15 kyr"></button>
@@ -23,19 +38,26 @@
  <div id="is-note" hidden><strong lang="en">Information Systems Bang</strong>Начало межзвёздной экспансии информационных систем нашей цивилизации.</div>
  <output class="hint"></output>
 </div>
+<section id="dtm" aria-labelledby="model-title" hidden>
+<button type="button" class="close" aria-label="Свернуть диаграмму">×</button>
+<div id="model"></div></section>
 
 </div>
-<nav aria-label="Список проектов">
-<a href="https://romanko.github.io/teis/ru/"><small>01</small><strong>ТЭИС</strong><span>Теория экспансий информационных систем</span><b>Книга</b></a>
-<a href="oases.html"><small>02</small><strong>Оазисы на Марсе</strong><span>Проект марсианских поселений команды Королёва</span><b>Материалы</b></a>
-<a href="ice-base.html"><small>03</small><strong>Ледовая база</strong><span>Сооружения на поверхности марсианского ледника и в его толще</span><b>Материалы</b></a>
-<a href="mechazilla.html"><small>04</small><strong>Мегазилла</strong><span>Starship Tower Jets — воздушные струи на захватах башни</span><b>Модель</b></a>
-<a href="https://romanko.github.io/mars2027/?lang=ru"><small>05</small><strong>Марс 2027</strong><span>Сценарий роботизированной миссии Starship на Марс</span><b>Миссия</b></a>
+<nav id="projects" aria-label="Список проектов">
+<div class="book-entry"><small>01</small><strong><a class="read-book" href="https://romanko.github.io/teis/ru/">ТЭИС</a><span class="stamp">2015 · v2.12</span></strong><div class="book-desc">Теория экспансий информационных систем<div class="book-links"><a href="https://web.archive.org/web/20160822061909/http://teis.space/" target="_blank" rel="noopener">teis.space · 2016</a><a href="https://www.lulu.com/shop/vadim-romanko/теория-экспансий-информационных-систем/ebook/product-22564272.html" target="_blank" rel="noopener">Lulu · ISBN 9781329898219</a><a href="https://github.com/romanko/teis" target="_blank" rel="noopener" title="romanko/teis">GitHub</a></div></div><b>Книга</b></div>
+<a href="oases.html"><small>02</small><strong>Оазисы на Марсе<span class="stamp">2020</span></strong><span>Проект марсианских поселений команды Королёва</span><b>Материалы</b></a>
+<a href="ice-base.html"><small>03</small><strong>Ледовая база<span class="stamp">2022</span></strong><span>Сооружения на поверхности марсианского ледника и в его толще</span><b>Материалы</b></a>
+<a href="mechazilla.html"><small>04</small><strong>Мегазилла<span class="stamp">2026 · MAS 3.4</span></strong><span>Как воздушные струи корректируют положение Starship перед захватом</span><b>Обзор</b></a>
+<a href="mars-2027.html"><small>05</small><strong>Марс 2027<span class="stamp">2026 · v4.3</span></strong><span>Сценарий роботизированной миссии Starship на Марс</span><b>Миссия</b></a>
 </nav>
 </main>
 <svg class="time-axis" aria-hidden="true"><defs><linearGradient id="epochs" x2="0" y2="1"><stop stop-color="#76ceff"/><stop offset="1" stop-color="#ffb667"/></linearGradient></defs><path class="past"/><path class="break"/></svg>
-<div class="origin"><button aria-label="Большой взрыв · −13.8 Gyr" aria-haspopup="dialog"><i></i><span>−13.8 Gyr</span><span>Большой взрыв</span></button></div>
+<div class="origin"><button aria-label="Большой взрыв · −13.8 Gyr" aria-haspopup="dialog"><i></i><span>−13.8 Gyr</span><span>Большой взрыв</span></button><a href="https://github.com/romanko/romanko.github.io" target="_blank" rel="noopener" title="romanko/romanko.github.io" class="portal-repo" aria-label="GitHub · romanko.github.io"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-4 1-4-2-6-3m12 6v-4c0-1-.2-1.6-.8-2 3.5-.4 6.3-1.8 6.3-6 0-1.4-.5-2.7-1.5-3.6.3-1.2.3-2.4-.1-3.4-1.5 0-3.2.9-4.1 1.5a12 12 0 0 0-5.6 0C8.3 2.9 6.6 2 5.1 2c-.4 1-.4 2.2-.1 3.4A5 5 0 0 0 3.5 9c0 4.2 2.8 5.6 6.3 6-.6.4-.8 1-.8 2v2"/></svg>GitHub</a></div>
 </div>
-<footer><small><a id="credit" href="https://www.eso.org/public/images/eso1339g/">NASA/JPL-Caltech/ESO/R. Hurt</a> · <a href="https://www.eso.org/public/outreach/copyright/">CC BY 4.0</a> · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/">Springel et al. (2005)</a></small><a href="https://github.com/romanko">GitHub ↗</a></footer>
+<footer class="credits">
+<a id="credit" href="https://www.eso.org/public/images/eso1339g/" target="_blank" rel="noopener" title="Диски Галактики · адаптированная иллюстрация"><span>Диски Галактики · адаптированная иллюстрация · </span>NASA/JPL-Caltech/ESO/R. Hurt</a> ·
+<a href="https://www.eso.org/public/outreach/copyright/" target="_blank" rel="noopener">CC BY 4.0</a> ·
+<a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/" target="_blank" rel="noopener" title="Космическая паутина · Millennium Simulation"><span>Космическая паутина · Millennium Simulation · </span>Springel et al. (2005)</a>
+</footer>
 <dialog id="explorer" aria-labelledby="topic"><button class="close" aria-label="Закрыть" autofocus>×</button><div id="panel"></div></dialog>
-<script src="../cosmos.js?v=axis1"></script></html>
+<script src="../cosmos.js?v=orbit2"></script></html>
