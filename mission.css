@@ -71,3 +71,13 @@ footer>a{white-space:nowrap}
 .archive .mission p,.archive .comparison p,.archive .comparison table{color:var(--text)}
 .archive :is(.sources,.topics,.related) a{color:#a8b3be}
 .archive :is(.sources,.topics,.related) a:is(:hover,:focus-visible){color:var(--lit)}
+.oases .downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:23rem;margin-top:20px}
+.oases .downloads .launch{display:grid;gap:3px;margin:0;padding:11px 14px;border-color:#849caf69;background:#101c2885;color:#c2d1dd;line-height:1.3}
+.oases .downloads small{font:400 13px/1.4 system-ui,sans-serif;letter-spacing:normal;color:#95a6b7}
+.oases .downloads .launch:is(:hover,:focus-visible){border-color:#aabbca;background:#213449ab;color:var(--lit)}
+.oases .downloads .launch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.oases .topics small{white-space:nowrap;font:500 13px/1.5 system-ui,sans-serif;color:#8196ab}
+@media(min-width:721px) and (max-width:1050px){.oases .topics a{flex-direction:column;align-items:start;gap:4px}}
+@media(max-width:780px){.oases .mission>div{width:100%}}
+@media(max-width:390px){.oases .downloads .launch{padding:10px;font-size:15px}}
+@media(max-width:310px){.oases .downloads{grid-template-columns:1fr}}
