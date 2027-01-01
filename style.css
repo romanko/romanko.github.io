@@ -29,7 +29,6 @@ strong{font-size:clamp(16px,4.4vw,22px)}
 }
 header div{display:flex;gap:4px}
 header div a{padding:8px 11px;line-height:1.2;border-radius:6px;color:#b8cbe1}
-header [aria-current]{background:#233952;color:#ffb078}
 footer{text-align:right;padding:18px 5px 0;font-size:14px;color:#a1d8ff}
 html[lang=ru] h1{font-size:clamp(42px,5.3vw,67px)}
 @media(max-width:780px){html[lang=ru] h1{font-size:7.6vw}}
@@ -129,7 +128,9 @@ header,header>a{color:var(--text)}
 header img{display:block;width:46px;height:46px}
 header div{gap:1px}
 header div a{color:#969da5;font:500 13px/1.3 system-ui;padding:10px;border-radius:5px}
-header [aria-current]{background:#19252eab;color:#ffc083}
+header a[hreflang][aria-current]{background:#adb5bd24;color:#e0e3e7;font-weight:650}
+header a[hreflang]:is(:hover,:focus-visible){background:#adb5bd17}
+header a[hreflang]:focus-visible{outline:2px solid #bec5cd;outline-offset:-2px}
 html body a:any-link{text-decoration:none;transition:color .16s ease,background-color .16s ease}
 html body a:any-link:is(:hover,:focus-visible){color:var(--lit);text-decoration:none}
 html body a:any-link:is(:hover,:focus-visible) :is(span,small,b){color:inherit}
