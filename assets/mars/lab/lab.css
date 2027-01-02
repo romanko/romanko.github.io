@@ -1,0 +1,30 @@
+#cases{border-top:1px solid var(--line);padding:38px 0 44px;scroll-margin-top:12px}
+#cases h2{font-size:clamp(30px,4vw,56px);line-height:1.08;letter-spacing:-.045em;margin:16px 0}
+.lab p{max-width:88ch;line-height:1.55}
+.maximum{display:flex;align-items:center;gap:2vw;font:bold clamp(16px,3vw,38px) system-ui;flex-wrap:wrap;letter-spacing:-.04em}
+.maximum span:first-child,.labels span:nth-child(2){color:var(--gold)}
+.maximum span:last-child,.labels span:last-child{color:var(--blue)}
+.case{display:grid;grid-template-columns:21% 37% 37%;gap:2.5%;width:100%;border-block-start:1px solid var(--line);padding:10px 0;align-items:center;color:inherit;text-align:left;font:15px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.case[aria-pressed=true],.case:hover:not(.labels){background:#73cdff1a;color:#fff}
+.case[aria-pressed=true] span:first-child{color:var(--blue)}
+.labels{font:600 15px system-ui}
+.meter{display:block;position:relative;padding-right:5px;text-align:right;background:linear-gradient(90deg,#ffffff0e,transparent)}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:#fca65c85}
+.meter:last-child i,.icebar i{background:var(--blue)}
+.meter b{position:relative;color:white;text-shadow:0 1px 4px black;font:inherit}
+.lab output,.week{display:block;background:#75caff0d;padding:16px;border-left:2px solid var(--blue);font-variant-numeric:tabular-nums}
+.week{margin:16px 0 28px;line-height:1.8}
+.week strong{font-size:inherit;color:#fff}
+.week p{margin:0}
+.week p:last-child{font-size:14px;color:#b7c8dc}
+.icebar{display:grid;grid-template-columns:75px 1fr 52px;align-items:center;font:15px/2 monospace}
+.icebar i{height:8px}
+.mode{padding:9px 14px;border:1px solid var(--line);margin:0 5px 6px 0}
+.mode[aria-pressed=true]{color:black;background:var(--blue)}
+.signals:not([hidden]){display:grid;grid-template-columns:1fr 1fr;margin:16px 0}
+.signals svg{width:100%;fill:#dce7ef;font:14px system-ui}
+.brief551{display:inline-block;border-bottom:1px solid var(--blue);margin-bottom:20px}
+@media(max-width:650px){.case{font-size:12px;grid-template-columns:29% 33% 33%}.labels{font:12px system-ui}.signals:not([hidden]){grid-template-columns:1fr}.week{padding:10px}.lab output{font-size:14px}.maximum{gap:4px}}
+.case small{display:inline-block;min-width:2em;color:#b8c9d8;font-size:.85em}
+.case:nth-of-type(4) small{color:var(--gold);font-weight:bold}
+@media(max-width:420px){.case small{display:block}.case{padding-block:6px}}

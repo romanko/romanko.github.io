@@ -19,3 +19,9 @@ Plot the minimum skirt clearance and tilt angle over time. Compare uniform ice w
 - Required data and uncertainty
 - Observation that would falsify the hypothesis
 - Next experiment
+
+## Week 1
+
+Compare both layers at −75 °C and specify a creep test.
+
+[CSV](https://romanko.github.io/assets/mars/lab/ice.csv)

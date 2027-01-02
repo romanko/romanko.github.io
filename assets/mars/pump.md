@@ -19,3 +19,9 @@ Report misclassification rates. If the two faults look alike, test whether a sin
 - Required data and uncertainty
 - Observation that would falsify the hypothesis
 - Next experiment
+
+## Week 1
+
+Plot all three runs and propose one extra sensor.
+
+[CSV](https://romanko.github.io/assets/mars/lab/pump.csv)

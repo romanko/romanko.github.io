@@ -4,13 +4,15 @@ Mars 2027 · Korolyov’s Team · Flight dynamics · [Film at 10:11](https://rom
 
 The film compares nine simulated landings. Does the targeting advantage survive a wider range of atmospheric conditions?
 
+Both strategies use two atmospheric passes. A targets an exit speed of 4,800 m/s. B also adjusts the return time and reentry direction. Both initiate braking at 1,994.58 m.
+
 ## Proposed method
 
-Run paired one-pass and two-pass simulations with identical initial errors, atmospheric profiles and correction budgets. Record distance from the target (km) and propellant use (kg).
+Compare A and B at identical density pairs. Repeat with an error in the first density estimate. Record miss distance and propellant use.
 
 ## Evidence to report
 
-Compare median error and the 95th percentile across a larger sample. Identify cases where a second pass increases error.
+Report the worst case for each strategy and flag thrust above 7.5 MN. With a larger sample, compare medians and 95th percentiles.
 
 ## Your proposal
 
@@ -19,3 +21,9 @@ Compare median error and the 95th percentile across a larger sample. Identify ca
 - Required data and uncertainty
 - Observation that would falsify the hypothesis
 - Next experiment
+
+## Week 1
+
+Reproduce both maxima and identify their density pairs.
+
+[CSV](https://romanko.github.io/assets/mars/lab/guidance.csv)
