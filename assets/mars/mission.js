@@ -24,6 +24,40 @@
     }
   }
 
+  if (location.hostname === 'romanko.github.io') {
+    const key='mars-ga4';
+    const panel=$('#metrics');
+    const settings=$('#settings');
+    const id='G-J2VFKEPHFX';
+    settings.hidden=false;
+    settings.onclick=()=>{panel.hidden=false;panel.scrollIntoView({block:'nearest'})};
+    function enable(){
+      window['ga-disable-'+id]=false;
+      if ($('#ga4')) return;
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){window.dataLayer.push(arguments)};
+      window.gtag('js',new Date());
+      window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+      const script=document.createElement('script');
+      script.id='ga4';
+      script.async=true;
+      script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+      document.head.append(script);
+    }
+    let choice;
+    try {choice=localStorage.getItem(key)} catch {}
+    if(choice==='yes') enable();
+    panel.hidden=!!choice;
+    function save(answer){
+      try {localStorage.setItem(key,answer)} catch {}
+      panel.hidden=true;
+      if(answer==='yes') enable();
+      else window['ga-disable-'+id]=true;
+    }
+    $('#allow').onclick=()=>save('yes');
+    $('#deny').onclick=()=>save('no');
+    all('.study a[download]').forEach(a=>a.addEventListener('click',()=>track('worksheet_download',{topic:a.closest('details').id})));
+  }
   const languages = all('header a[hreflang]').map(a => {
     const url = new URL(a.href);
     for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
@@ -45,6 +79,7 @@
     const second = Math.floor(t);
     const changed = Math.floor(position) !== second || current === null;
     position = t;
+    if (external) external.href = urlAt(t);
     const active = chapters.filter(a => +a.dataset.time <= t).pop();
     if (!active || current === active.dataset.time) {
       if (changed) updateLanguages();
@@ -58,7 +93,46 @@
     }
   }
 
-  // While the film is private, let readers explore individual scenes.
+  const movie = film.dataset.source === 'youtube' && !params.has('frames') && !preview;
+  const external = $('#external');
+  const urlAt = t => 'https://youtu.be/khawLYxPzQE?t=' + Math.floor(t);
+  let player, ready = false;
+  function playYouTube(t, autoplay) {
+    reflect(t);
+    if (ready) {
+      player.seekTo(t,true);
+      if (autoplay) player.playVideo();
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.title = poster.dataset.watch;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube.com/embed/khawLYxPzQE?' + new URLSearchParams({
+      start:t,autoplay:+autoplay,playsinline:1,enablejsapi:1,origin:location.origin,rel:0
+    });
+    screen.replaceChildren(frame);
+    const bind = () => {
+      if (!frame.isConnected) return;
+      player = new YT.Player(frame,{events:{onReady:()=>{
+        if (!frame.isConnected) return;
+        ready = true;
+        setInterval(()=>{if(player.getPlayerState()===1) reflect(player.getCurrentTime())},500);
+      }}});
+    };
+    if (window.YT?.Player) bind();
+    else {
+      window.onYouTubeIframeAPIReady = bind;
+      if (!$('#yt-api')) {
+        const api=document.createElement('script');
+        api.id='yt-api';
+        api.src='https://www.youtube.com/iframe_api';
+        document.head.append(api);
+      }
+    }
+  }
+  // Optional gallery for readers without video access.
   const strip = $('.frames');
   const earlier = $('#earlier');
   const later = $('#later');
@@ -87,7 +161,7 @@
     earlier.disabled = index === 0;
     later.disabled = index === chapters.length - 1;
     $('#number').textContent = (index+1) + ' / ' + chapters.length;
-    $('#release').hidden = true;
+    $('#gallery').hidden = true;
     if (scroll) film.scrollIntoView({block:'nearest'});
   }
 
@@ -107,7 +181,7 @@
     poster.removeAttribute('target');
     poster.removeAttribute('rel');
     caption.textContent = '';
-    $('#release').hidden = false;
+    $('#gallery').hidden = false;
     current = null;
     position = 0;
     links.forEach(a => a.removeAttribute('aria-current'));
@@ -143,6 +217,9 @@
       video.play().catch(() => {});
       film.scrollIntoView({block:'nearest'});
       video.focus({preventScroll:true});
+    } else if (movie) {
+      playYouTube(t,true);
+      film.scrollIntoView({block:'nearest'});
     } else {
       showFrame(t, true);
       poster.focus({preventScroll:true});
@@ -150,8 +227,10 @@
   }
 
   const plainClick = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
-  if (preview) {
-    $('#release').hidden = true;
+  if (movie || preview) {
+    $('#release').hidden = preview;
+    poster.href = urlAt(position);
+    links.forEach(a=>a.href=urlAt(+a.dataset.time));
     poster.setAttribute('aria-label',poster.dataset.watch);
     screen.setAttribute('aria-label',poster.dataset.watch);
     $('#play').classList.remove('browse');
@@ -172,7 +251,8 @@
     track('chapter_select', {chapter_second:t});
   });
   if (position > 0 || params.has('t')) {
-    if (preview) reflect(position);
+    if (movie) playYouTube(position,false);
+    else if (preview) reflect(position);
     else showFrame(position,false);
   }
   updateLanguages();
