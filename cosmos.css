@@ -114,6 +114,7 @@ dialog,.hint,.identity p{color:#bfd1e6}
 }
 
 
+.portal nav a[href$="mechazilla.html"] strong{text-wrap:balance}
 .portal nav strong .stamp{display:block;padding:0;margin-top:5px;font:500 13px/1.35 system-ui;color:var(--muted);letter-spacing:.03em}
 .portal nav .book-entry{display:grid;position:relative;align-items:center;padding:14px 7px;border-top:1px solid #97b9d940}
 .portal nav .book-entry a{display:inline;padding:0;border:0;background:none}
