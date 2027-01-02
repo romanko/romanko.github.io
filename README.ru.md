@@ -9,7 +9,7 @@
 | [**ТЭИС**](https://romanko.github.io/teis/ru/) | Модели межзвёздной экспансии · [Книга](https://github.com/romanko/teis/blob/main/README.ru.md) |
 | [**Оазисы на Марсе**](https://romanko.github.io/ru/oases.html) | Город во льдах Марса · [Материалы](materials/oases/README.ru.md) |
 | [**Ледовая база**](https://romanko.github.io/ru/ice-base.html) | Первые тоннели во льду · [Материалы](materials/ice-base/README.ru.md) |
-| [**Марс 2027**](https://romanko.github.io/ru/mars-2027.html) | [Кадры из фильма v5.5.1](https://romanko.github.io/ru/mars-2027.html#film) · [Вопросы для исследований](https://romanko.github.io/ru/mars-2027.html#research) · [Миссия](https://github.com/romanko/mars2027/blob/main/README.ru.md) |
+| [**Марс 2027**](https://romanko.github.io/ru/mars-2027.html) | [Фильм v5.5.1](https://romanko.github.io/ru/mars-2027.html#film) · [Вопросы для исследований](https://romanko.github.io/ru/mars-2027.html#research) · [Миссия](https://github.com/romanko/mars2027/blob/main/README.ru.md) |
 | [**Воздушно-струйная Система Мехазиллы**](https://romanko.github.io/ru/mechazilla.html) | Коррекция положения Starship струями воздуха · [Модель](https://github.com/romanko/starship-tower-jets/blob/main/README.ru.md) |
 
 <details>

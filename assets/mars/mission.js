@@ -58,14 +58,31 @@
     $('#deny').onclick=()=>save('no');
     all('.study a[download]').forEach(a=>a.addEventListener('click',()=>track('worksheet_download',{topic:a.closest('details').id})));
   }
+  const gallery = $('#gallery');
+  const inGallery = params.has('frames') && !preview;
+  const movie = film.dataset.source === 'youtube' && !inGallery && !preview;
+  const modeUrl = new URL(location.href);
+  modeUrl.hash = 'film';
+  if (inGallery) {
+    modeUrl.searchParams.delete('frames');
+    gallery.textContent = poster.dataset.watch;
+  } else {
+    modeUrl.searchParams.set('frames','1');
+  }
   const languages = all('header a[hreflang]').map(a => {
     const url = new URL(a.href);
+    if (inGallery) url.searchParams.set('frames','1');
     for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
       if (params.has(key)) url.searchParams.set(key, params.get(key));
     }
     return {a, url};
   });
-  function updateLanguages() {
+  function updateNavigation() {
+    const second = Math.floor(position);
+    if (movie || current !== null) modeUrl.searchParams.set('t',second);
+    else modeUrl.searchParams.delete('t');
+    gallery.href = modeUrl.href;
+    external.href = urlAt(second);
     for (const {a,url} of languages) {
       if (position > 0 || current === '0') url.searchParams.set('t', Math.floor(position));
       else url.searchParams.delete('t');
@@ -79,26 +96,33 @@
     const second = Math.floor(t);
     const changed = Math.floor(position) !== second || current === null;
     position = t;
-    if (external) external.href = urlAt(t);
     const active = chapters.filter(a => +a.dataset.time <= t).pop();
     if (!active || current === active.dataset.time) {
-      if (changed) updateLanguages();
+      if (changed) updateNavigation();
       return;
     }
     current = active.dataset.time;
-    updateLanguages();
+    updateNavigation();
     for (const a of links) {
       if (a.dataset.time === current) a.setAttribute('aria-current','time');
       else a.removeAttribute('aria-current');
     }
   }
 
-  const movie = film.dataset.source === 'youtube' && !params.has('frames') && !preview;
   const external = $('#external');
   const urlAt = t => 'https://youtu.be/khawLYxPzQE?t=' + Math.floor(t);
-  let player, ready = false;
+  let player, ready = false, stallTimer;
+  // Keep the direct link and stills usable even if the embed cannot load.
+  function playbackStatus(buffering, failed = false) {
+    clearTimeout(stallTimer);
+    status.textContent = failed ? status.dataset.stalled : '';
+    if (buffering) stallTimer = setTimeout(() => {
+      status.textContent = status.dataset.stalled;
+    }, 12000);
+  }
   function playYouTube(t, autoplay) {
     reflect(t);
+    playbackStatus(autoplay);
     if (ready) {
       player.seekTo(t,true);
       if (autoplay) player.playVideo();
@@ -110,16 +134,24 @@
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = 'https://www.youtube.com/embed/khawLYxPzQE?' + new URLSearchParams({
-      start:t,autoplay:+autoplay,playsinline:1,enablejsapi:1,origin:location.origin,rel:0
+      start:t,autoplay:+autoplay,playsinline:1,enablejsapi:1,origin:location.origin,rel:0,hl:lang
     });
     screen.replaceChildren(frame);
     const bind = () => {
       if (!frame.isConnected) return;
-      player = new YT.Player(frame,{events:{onReady:()=>{
-        if (!frame.isConnected) return;
-        ready = true;
-        setInterval(()=>{if(player.getPlayerState()===1) reflect(player.getCurrentTime())},500);
-      }}});
+      player = new YT.Player(frame,{events:{
+        onReady() {
+          if (!frame.isConnected) return;
+          ready = true;
+          setInterval(()=>{if(player.getPlayerState()===1) reflect(player.getCurrentTime())},500);
+        },
+        onStateChange({data}) {
+          if (frame.isConnected && data >= 0) playbackStatus(data === 3);
+        },
+        onError() {
+          if (frame.isConnected) playbackStatus(false,true);
+        }
+      }});
     };
     if (window.YT?.Player) bind();
     else {
@@ -161,7 +193,6 @@
     earlier.disabled = index === 0;
     later.disabled = index === chapters.length - 1;
     $('#number').textContent = (index+1) + ' / ' + chapters.length;
-    $('#gallery').hidden = true;
     if (scroll) film.scrollIntoView({block:'nearest'});
   }
 
@@ -181,11 +212,10 @@
     poster.removeAttribute('target');
     poster.removeAttribute('rel');
     caption.textContent = '';
-    $('#gallery').hidden = false;
     current = null;
     position = 0;
     links.forEach(a => a.removeAttribute('aria-current'));
-    updateLanguages();
+    updateNavigation();
     poster.focus({preventScroll:true});
   };
   film.addEventListener('keydown',e => {
@@ -250,12 +280,12 @@
     jump(t);
     track('chapter_select', {chapter_second:t});
   });
-  if (position > 0 || params.has('t')) {
+  if (position > 0 || params.has('t') || inGallery) {
     if (movie) playYouTube(position,false);
     else if (preview) reflect(position);
     else showFrame(position,false);
   }
-  updateLanguages();
+  updateNavigation();
 
 
   const rail = $('.rail');
@@ -277,7 +307,7 @@
       study.open = true;
       study.scrollIntoView({block:'start'});
     }
-    updateLanguages();
+    updateNavigation();
   }
   window.addEventListener('hashchange', showStudy);
   showStudy();

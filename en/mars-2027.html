@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Mars 2027 · Korolyov’s Team</title>
-<meta content="Explore 27 scenes from a proposed robotic mission to Korolev Crater and three research questions from Mars 2027." name="description"/>
+<meta content="Could Starship land on Mars before the next launch window? Watch Mars 2027 and explore three research questions from a proposed mission to Korolev Crater." name="description"/>
 <link href="https://romanko.github.io/en/mars-2027.html" rel="canonical"/>
 <link href="https://romanko.github.io/en/mars-2027.html" hreflang="en" rel="alternate"/>
 <link href="https://romanko.github.io/uk/mars-2027.html" hreflang="uk" rel="alternate"/>
@@ -13,7 +13,7 @@
 <link href="https://romanko.github.io/en/mars-2027.html" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="Mars 2027 · Korolyov’s Team" property="og:title"/>
-<meta content="Explore 27 scenes from a proposed robotic mission to Korolev Crater and three research questions from Mars 2027." property="og:description"/>
+<meta content="Could Starship land on Mars before the next launch window? Watch Mars 2027 and explore three research questions from a proposed mission to Korolev Crater." property="og:description"/>
 <meta content="https://romanko.github.io/images/missions/mars-2027.webp" property="og:image"/>
 <meta content="Starship and Optimus on the ice of Korolev Crater" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
@@ -22,7 +22,7 @@
 <link href="../style.css?v=orbit3" rel="stylesheet"/>
 <link href="../assets/mars/mission.css?v=551-lab1" rel="stylesheet"/>
 <script defer="" src="../language.js"></script>
-<script defer="" src="../assets/mars/mission.js?v=551-lab1"></script>
+<script defer="" src="../assets/mars/mission.js?v=551-film2"></script>
 <link rel="stylesheet" href="../assets/mars/lab/lab.css"><script defer src="../assets/mars/lab/lab.js"></script></head><body>
 <header><a aria-label="All projects · Korolyov’s Team" href="index.html"><span><img alt="" height="46" src="../emblems/03-orbits.svg?v=shade1" width="46"/>Korolyov’s Team</span></a><div aria-label="Language" role="group"><a href="../uk/mars-2027.html" hreflang="uk" lang="uk" title="Українська">UA</a><a aria-current="page" href="../en/mars-2027.html" hreflang="en" lang="en" title="English">EN</a>
 <a href="../ru/mars-2027.html" hreflang="ru" lang="ru" title="Русский">RU</a></div></header>
@@ -45,7 +45,7 @@
 <output aria-live="off" id="number"></output>
 <button aria-label="Next frame" id="later">→</button>
 </div></div><p id="release"><a id="external" href="https://youtu.be/khawLYxPzQE" target="_blank" rel="noopener">YouTube ↗</a>　<a id="gallery" href="?frames=1#film">27 stills</a></p>
-<div id="status" role="status"></div></div>
+<div id="status" role="status" data-stalled="If playback stalls, open this chapter on YouTube or browse the film stills."></div></div>
 </section>
 <section id="explore"><div class="heading"><h2>Explore the mission</h2><div class="arrows"><button aria-label="Previous highlights">←</button><button aria-label="Next highlights">→</button></div></div>
 <div aria-label="Explore the mission" class="rail" role="group">
@@ -103,7 +103,7 @@
 <div class="study"><div><p>The model assumes 50% ice porosity. How would uneven compaction beneath six landing legs change the final tilt?</p><a data-time="672" data-watch="Watch the scene ↑" href="../assets/mars/scenes/672.jpg"><time datetime="PT672S">11:12</time>View the frame ↑</a></div><div><h3>Proposed experiment</h3><p>Vary porosity and leg temperature independently in a scaled test. Record each penetration depth (mm), temperature (°C) and time (s) through thermal stabilization.</p><h3>What would count as evidence?</h3><p>Plot the minimum skirt clearance and tilt angle over time. Compare uniform ice with a softer layer under one leg.</p><a download="ice.md" href="../assets/mars/ice.md" hreflang="en">Download seminar worksheet · MD ↓</a></div></div><div class="lab"><h3>Thermal settlement · mm</h3><p>Six D2 legs, 220 mm diameter, 2.5 m extension. At 3 m/s and 207,664 kg, the model holds porosity at 50% and varies layer thickness H. Resistance rises from 2 to 10 MPa over 0.8H. Thermal settlement excludes long-term creep.</p><h4>H = 0.25 m</h4><div class="icebar"><span>-100 °C</span><i style="width:78.40458377120842%"></i>3.92</div><div class="icebar"><span>-75 °C</span><i style="width:72.23730537218977%"></i>3.61</div><div class="icebar"><span>-40 °C</span><i style="width:63.60311561356367%"></i>3.18</div><h4>H = 0.75 m</h4><div class="icebar"><span>-100 °C</span><i style="width:82.83819692613045%"></i>4.14</div><div class="icebar"><span>-75 °C</span><i style="width:73.89986610642855%"></i>3.69</div><div class="icebar"><span>-40 °C</span><i style="width:61.3862029588459%"></i>3.07</div><p>At −75 °C and H = 0.75 m, penetration reaches 1.165 m at 4 s. Over the next 48 h, the center settles another 3.69 mm. Minimum skirt clearance is 1.331 m.</p></div><div class="week"><p><strong>Week 1</strong> · Compare both layers at −75 °C and specify a creep test.</p><a download href="../assets/mars/lab/ice.csv">CSV ↓</a>　<a download href="../assets/mars/lab/lab-en.ipynb">Jupyter ↓</a>　<a href="https://github.com/romanko/mars2027/issues/new?title=Mars+2027+%C2%B7+ice+%C2%B7+&amp;body=https%3A%2F%2Fromanko.github.io%2Fen%2Fmars-2027.html%23ice%0A%0AYour+proposal%0A%0A-+Hypothesis+and+assumptions%0A-+Variables+and+controls%0A-+Required+data+and+uncertainty%0A-+Observation+that+would+falsify+the+hypothesis%0A-+Next+experiment" rel="noopener" target="_blank">Submit a research proposal ↗</a><p>Public GitHub issue · review before posting</p></div></details>
 </section>
 <section id="brief"><small>ENGINEERING   /   v5.5.1</small><h2>Engineering brief</h2>
-<a class="brief551" href="../assets/mars/lab/brief-en.pdf">Engineering brief · v5.5.1 · PDF ↓</a><p>R3 trajectory and D2 ice-contact simulations use separate mass budgets. The next test is a coupled run with one mass history.</p><div class="columns"><div id="power"><h3>Power &amp; relay</h3><p>One Starlink supplies power in transit. Two satellites enter Mars orbit to relay data. The mission depends on deploying the solar arrays and maintaining a link during descent.</p></div>
+<a class="brief551" target="_blank" rel="noopener" href="../assets/mars/lab/brief-en.pdf">Engineering brief · v5.5.1 · PDF ↗</a><p>R3 trajectory and D2 ice-contact simulations use separate mass budgets. The next test is a coupled run with one mass history.</p><div class="columns"><div id="power"><h3>Power &amp; relay</h3><p>One Starlink supplies power in transit. Two satellites enter Mars orbit to relay data. The mission depends on deploying the solar arrays and maintaining a link during descent.</p></div>
 <div><h3>Landing</h3><p>After two atmospheric passes, six legs deploy for touchdown. The film models 1.16 m of penetration into porous ice. Local ice properties remain a key uncertainty.</p></div>
 <div id="mobility"><h3>Surface mobility</h3><p>Once the ship stabilizes, four winches lower cargo. An optional battery-powered chassis would extend the robot’s range. Cold starts and traction need testing.</p></div></div>
 <h3>Engineering archive · v4.3</h3>
