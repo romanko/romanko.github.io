@@ -17,46 +17,70 @@
   let current = null;
   let video;
 
-  // Only forward events to a configured, consented GA4 tag.
-  function track(name, data) {
-    if (!preview && typeof window.gtag === 'function') {
-      window.gtag('event', name, {...data, page_language:lang});
-    }
+  // Advanced Consent Mode. An explicit opt-out suppresses even cookieless events.
+  const id='G-J2VFKEPHFX';
+  function track(name,data) {
+    if (!preview && !window['ga-disable-'+id] && typeof window.gtag==='function')
+      window.gtag('event',name,{...data,page_language:lang});
   }
-
-  if (location.hostname === 'romanko.github.io') {
-    const key='mars-ga4';
-    const panel=$('#metrics');
-    const settings=$('#settings');
-    const id='G-J2VFKEPHFX';
+  if(location.hostname==='romanko.github.io'){
+    const key='mars-ga4', panel=$('#metrics'), settings=$('#settings');
+    const choices={basic:'basic',allow:'yes',deny:'no'};
+    const restricted=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+    let saved;
+    try{saved=localStorage.getItem(key)}catch{}
+    let choice=restricted?'no':saved==='yes'?'yes':saved==='no'?'no':'basic';
+    const label=settings.textContent;
     settings.hidden=false;
-    settings.onclick=()=>{panel.hidden=false;panel.scrollIntoView({block:'nearest'})};
-    function enable(){
-      window['ga-disable-'+id]=false;
-      if ($('#ga4')) return;
+    function show(){
+      for(const [button,value] of Object.entries(choices)){
+        const el=$('#'+button);
+        el.setAttribute('aria-pressed',String(choice===value));
+        if(choice===value)settings.textContent=label+' · '+el.textContent+' ▾';
+      }
+      settings.setAttribute('aria-expanded',String(!panel.hidden));
+    }
+    settings.onclick=()=>{panel.hidden=!panel.hidden;show()};
+    function apply(){
+      show();
+      const disabled=choice==='no';
+      window['ga-disable-'+id]=disabled;
+      const consent={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',
+        analytics_storage:choice==='yes'?'granted':'denied'};
+      if($('#ga4')){
+        window.gtag('consent','update',consent);
+        return;
+      }
+      if(disabled)return;
       window.dataLayer=window.dataLayer||[];
       window.gtag=function(){window.dataLayer.push(arguments)};
+      window.gtag('consent','default',consent);
+      window.gtag('set','ads_data_redaction',true);
       window.gtag('js',new Date());
       window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
       const script=document.createElement('script');
-      script.id='ga4';
-      script.async=true;
+      script.id='ga4';script.async=true;
       script.src='https://www.googletagmanager.com/gtag/js?id='+id;
       document.head.append(script);
     }
-    let choice;
-    try {choice=localStorage.getItem(key)} catch {}
-    if(choice==='yes') enable();
-    panel.hidden=!!choice;
-    function save(answer){
-      try {localStorage.setItem(key,answer)} catch {}
-      panel.hidden=true;
-      if(answer==='yes') enable();
-      else window['ga-disable-'+id]=true;
+    apply();
+    for(const [button,value] of Object.entries(choices)){
+      $('#'+button).onclick=()=>{
+        const clear=choice==='yes'&&value!=='yes';
+        choice=value;
+        try{localStorage.setItem(key,value)}catch{}
+        panel.hidden=true;
+        apply();
+        if(clear)for(const name of ['_ga','_ga_'+id.slice(2)])
+          for(const suffix of ['','; Domain='+location.hostname])
+            document.cookie=name+'=; Max-Age=0; Path=/'+suffix;
+        settings.focus({preventScroll:true});
+      };
     }
-    $('#allow').onclick=()=>save('yes');
-    $('#deny').onclick=()=>save('no');
-    all('.study a[download]').forEach(a=>a.addEventListener('click',()=>track('worksheet_download',{topic:a.closest('details').id})));
+    all('a[download]').forEach(a=>a.addEventListener('click',()=>track('worksheet_download',{topic:a.closest('details')?.id||'mission',format:a.pathname.split('.').pop()})));
+    all('a[href*="colab.research.google.com"]').forEach(a=>a.addEventListener('click',()=>track('colab_open',{topic:a.closest('details')?.id||'classroom'})));
+    all('#crater .variants button').forEach((b,n)=>b.addEventListener('click',()=>track('crater_view',{strategy:'ABC'[n]})));
+    $('#loadTopics')?.addEventListener('click',()=>track('read_topics',{}));
   }
   const gallery = $('#gallery');
   const inGallery = params.has('frames') && !preview;

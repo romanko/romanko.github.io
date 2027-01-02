@@ -28,3 +28,32 @@
 .case small{display:inline-block;min-width:2em;color:#b8c9d8;font-size:.85em}
 .case:nth-of-type(4) small{color:var(--gold);font-weight:bold}
 @media(max-width:420px){.case small{display:block}.case{padding-block:6px}}
+.quick,.stats,.variants,.pairs,.lesson,.plot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quick{font-size:15px;gap:12px 26px}
+#settings{margin-left:auto}
+.stats,.lesson,.plot,.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 0 26px;border-top:1px solid var(--line);font-size:14px}
+.stats a{color:#bfd1e6}
+.stats b{display:block;color:var(--blue);font-size:clamp(20px,2vw,30px)}
+.stats a:first-child b{color:var(--gold)}
+.stats a:last-child,.quick button{color:var(--blue)}
+.stats a:hover,.quick button:hover{color:white}
+#crater,#classroom,#discussion{border-top:1px solid var(--line);padding:28px 0;scroll-margin-top:8px}
+#crater h3,#classroom h2,#discussion h2{font:650 clamp(25px,3.1vw,40px) /1.15 system-ui;letter-spacing:-.04em;margin:12px 0 24px}
+.plot{grid-template-columns: minmax(0,1fr) minmax(0,1.18fr);gap:4%;margin:22px 0}
+.plot>div:first-child{text-align:center}
+.plot p{font-size:15px}
+#disk{width:100%;max-width:470px;display:block;margin:auto;background:radial-gradient(ellipse,#193754,#071528 70%);border:1px solid var(--line);border-radius:10px}
+#disk text{font:13px ui-monospace,monospace;fill:#f1f8ff;paint-order:stroke;stroke:#08172b;stroke-width:3px}
+#zoom{padding:9px}
+.pairs{gap:7px}
+.pairs button,.variants button,#metrics button{border:1px solid var(--line);padding:10px;border-radius:5px}
+.pairs button{font:14px/1.5 monospace;padding:9px 1px}
+#crater button[aria-pressed=true],#metrics button[aria-pressed=true]{background:#80d3ff;color:#081220}
+#reading{background:#081c2b;border-left:3px solid var(--blue);padding:16px;margin:18px 0;white-space:pre-line;line-height:1.9;font-variant-numeric:tabular-nums}
+.lesson{align-items:start;gap:22px}
+#topics{margin-top:12px;overflow-wrap:anywhere}
+#topics a{display:block;padding:9px 0}
+#metrics .quick{gap:8px}
+@media(max-width:930px){.plot{grid-template-columns:1fr;gap:0}.lesson,.stats{grid-template-columns:1fr 1fr}.pairs button{font-size:13px}}
+@media(max-width:620px){.lesson{grid-template-columns:1fr;gap:4px}.quick,.variants{gap:9px 14px;font-size:14px}.pairs button{font-size:12px}#settings{margin:0}.stats{font-size:13px}.stats b{font-size:19px}#reading{padding:10px}.plot p{font-size:14px}}
