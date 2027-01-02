@@ -9,7 +9,7 @@
 | [**ТЕІС**](https://romanko.github.io/teis/uk/) | Моделі міжзоряної експансії · [Книга](https://github.com/romanko/teis/blob/main/README.uk.md) |
 | [**Оазиси на Марсі**](https://romanko.github.io/uk/oases.html) | Місто в товщі марсіанського льодовика · [Матеріали](materials/oases/README.uk.md) |
 | [**Льодова база**](https://romanko.github.io/uk/ice-base.html) | Роботи прокладають перші тунелі · [Матеріали](materials/ice-base/README.uk.md) |
-| [**Марс 2027**](https://romanko.github.io/uk/mars-2027.html) | Експедиція до кратера Корольова · [Місія](https://github.com/romanko/mars2027/blob/main/README.uk.md) |
+| [**Марс 2027**](https://romanko.github.io/uk/mars-2027.html) | [Кадри з фільму v5.5.1](https://romanko.github.io/uk/mars-2027.html#film) · [Питання для досліджень](https://romanko.github.io/uk/mars-2027.html#research) · [Місія](https://github.com/romanko/mars2027/blob/main/README.uk.md) |
 | [**Повітряно-струменева Система Мехазіли**](https://romanko.github.io/uk/mechazilla.html) | Корекція положення Starship струменями повітря · [Модель](https://github.com/romanko/starship-tower-jets/blob/main/README.uk.md) |
 
 <details>

@@ -1,23 +1,132 @@
-<!doctype html>
-<html class="mars-2027" lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Марс 2027 · TEIS</title>
-<meta name="description" content="Один Starship, один робот Optimus и три спутника Starlink. По сценарию корабль отправится с орбиты Земли 31 мая 2027 года и сядет на лёд кратера Королёва 1 ноября 2028 года.">
+<!DOCTYPE html>
 
-<link rel="icon" href="../emblems/03-orbits.svg?v=shade1">
-<link rel="stylesheet" href="../style.css?v=orbit3">
-<link rel="stylesheet" href="../mission.css?v=mas5">
-<script src="../language.js"></script>
-<header><a href="index.html"><span><img alt="" width="46" height="46" src="../emblems/03-orbits.svg?v=shade1">Вадим Романько</span></a><div aria-label="Язык" role="group"><a lang="uk" hreflang="uk" title="Українська" href="../uk/mars-2027.html">UA</a><a lang="en" hreflang="en" title="English" href="../en/mars-2027.html">EN</a><a lang="ru" hreflang="ru" title="Русский" href="../ru/mars-2027.html" aria-current="page">RU</a></div></header>
-<main class="archive"><a class="back" href="index.html">← Все проекты</a>
-<section class="mission"><div><small>04　/　2026 · v4.3</small><h1>Марс <em>2027</em></h1><h3>Роботизированная экспедиция</h3><p>Один Starship, один робот Optimus и три спутника Starlink. По сценарию корабль отправится с орбиты Земли 31 мая 2027 года и сядет на лёд кратера Королёва 1 ноября 2028 года.</p>
-<a class="launch" href="https://romanko.github.io/mars2027/engineering/Project-ru.pdf" rel="noopener" target="_blank">Описание миссии · PDF</a></div>
-<a class="art" href="../images/missions/mars-2027.webp"><img alt="Марс 2027" src="../images/missions/mars-2027.webp"/><span>Художественная концепция　⊕</span></a></section>
-<div class="topics"><a href="https://romanko.github.io/mars2027/?lang=ru"><small>v4.3</small>Интерактивная миссия</a><a href="https://romanko.github.io/mars2027/engineering/Brief-ru.pdf" target="_blank" rel="noopener"><small>PDF</small>Инженерный обзор</a><a href="https://romanko.github.io/mars2027/calendar.html?lang=ru">Орбитальный календарь</a></div>
-<section class="sources" id="society"><h2>Первоисточники</h2><a href="https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_gets_festive_A_winter_wonderland_on_Mars" target="_blank" rel="noopener">ESA · Кратер Королёва · EN</a><a href="https://ssd.jpl.nasa.gov/horizons/manual.html" target="_blank" rel="noopener">NASA JPL · Horizons · EN</a><a href="https://science.nasa.gov/mars/mars-relay-network/" target="_blank" rel="noopener">NASA · Сеть ретрансляции данных на Марсе · EN</a></section>
-<div class="related"><a href="index.html#projects">Все проекты</a><a href="mechazilla.html">Воздушно-струйная Система Мехазиллы&nbsp;→</a></div></main>
-
-<footer><small>Космическая паутина · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/">Millennium Simulation · Springel et al. (2005)</a></small><a href="https://github.com/romanko/mars2027/blob/main/README.ru.md" target="_blank" rel="noopener" title="romanko/mars2027">GitHub</a></footer>
-<dialog><div class="controls"><button aria-label="Назад">←</button><output></output><button aria-label="Далее">→</button><button aria-label="Закрыть">×</button></div><a target="_blank" rel="noopener"><img alt=""></a></dialog>
-<script src="../mission.js"></script></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Марс 2027 · Команда Королёва</title>
+<meta content="Посмотрите 27 кадров из фильма об экспедиции к кратеру Королёва и выберите тему исследования." name="description"/>
+<link href="https://romanko.github.io/ru/mars-2027.html" rel="canonical"/>
+<link href="https://romanko.github.io/en/mars-2027.html" hreflang="en" rel="alternate"/>
+<link href="https://romanko.github.io/uk/mars-2027.html" hreflang="uk" rel="alternate"/>
+<link href="https://romanko.github.io/ru/mars-2027.html" hreflang="ru" rel="alternate"/>
+<link href="https://romanko.github.io/en/mars-2027.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Марс 2027 · Команда Королёва" property="og:title"/>
+<meta content="Посмотрите 27 кадров из фильма об экспедиции к кратеру Королёва и выберите тему исследования." property="og:description"/>
+<meta content="https://romanko.github.io/images/missions/mars-2027.webp" property="og:image"/>
+<meta content="Starship и робот Optimus на льду кратера Королёва" property="og:image:alt"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="https://romanko.github.io/ru/mars-2027.html" property="og:url"/>
+<link href="../emblems/03-orbits.svg?v=shade1" rel="icon"/>
+<link href="../style.css?v=orbit3" rel="stylesheet"/>
+<link href="../assets/mars/mission.css?v=551-scenes" rel="stylesheet"/>
+<script defer="" src="../language.js"></script>
+<script defer="" src="../assets/mars/mission.js?v=551-scenes"></script>
+</head><body>
+<header><a aria-label="Все проекты · Команда Королёва" href="index.html"><span><img alt="" height="46" src="../emblems/03-orbits.svg?v=shade1" width="46"/>Команда Королёва</span></a><div aria-label="Язык" role="group"><a href="../uk/mars-2027.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+<a href="../en/mars-2027.html" hreflang="en" lang="en" title="English">EN</a><a aria-current="page" href="../ru/mars-2027.html" hreflang="ru" lang="ru" title="Русский">RU</a></div></header>
+<main>
+<div class="sub"><a href="index.html#projects">← Все проекты</a>
+<a href="#research">Вопросы для исследований</a>
+<a href="#brief">Инженерный обзор</a></div>
+<section class="lead">
+<div class="intro"><small>04   /   РОБОТИЗИРОВАННАЯ МИССИЯ</small>
+<h1>Марс <em>2027</em></h1>
+<h2>Что, если к открытию следующего стартового окна Starship уже будет стоять на Марсе?</h2>
+<p>Один Starship, три спутника Starlink и робот Optimus. Так мы представляем себе экспедицию на лёд кратера Королёва.</p>
+<div class="dates"><div>Отлёт от Земли<strong>31 мая 2027</strong></div><span>→</span><div>Посадка на Марс<strong>1 ноября 2028</strong></div></div></div>
+<div data-duration="1216" data-source="stills" id="film"><div aria-label="Посмотреть 27 кадров из фильма" id="screen" role="region">
+<a aria-label="Посмотреть 27 кадров из фильма" data-watch="Смотреть фильм «Марс 2027»" href="../assets/mars/scenes/0.jpg" id="poster"><img alt="Starship и робот Optimus на льду кратера Королёва" src="../images/missions/mars-2027.webp"/><span class="browse" id="play">27 кадров →</span><span class="duration">20:16</span></a>
+</div>
+<div class="meta"><span data-watch="Озвучено по-английски  ·  v5.5.1">Кадры из фильма  ·  v5.5.1</span><div class="frames" hidden="">
+<button id="cover">Обложка</button>
+<button aria-label="Предыдущий кадр" id="earlier">←</button>
+<output aria-live="off" id="number"></output>
+<button aria-label="Следующий кадр" id="later">→</button>
+</div></div><p id="release">Полная версия фильма пока не опубликована.</p>
+<div id="status" role="status"></div></div>
+</section>
+<section id="explore"><div class="heading"><h2>Эпизоды миссии</h2><div class="arrows"><button aria-label="Предыдущие эпизоды">←</button><button aria-label="Следующие эпизоды">→</button></div></div>
+<div aria-label="Эпизоды миссии" class="rail" role="group">
+<article><a data-time="226" href="../assets/mars/scenes/226.jpg"><img alt="" height="270" src="../assets/mars/253.jpg" width="480"/><time datetime="PT226S">03:46</time>Захват танкера</a>
+<a href="https://romanko.github.io/starship-tower-jets/" rel="noopener" target="_blank">Модель MAS ↗</a></article>
+<article><a data-time="300" href="../assets/mars/scenes/300.jpg"><img alt="" height="270" src="../assets/mars/321.jpg" width="480"/><time datetime="PT300S">05:00</time>Starlink V3</a>
+<a href="#brief">Питание и связь</a></article>
+<article><a data-time="611" href="../assets/mars/scenes/611.jpg"><img alt="" height="270" src="../assets/mars/632.jpg" width="480"/><time datetime="PT611S">10:11</time>Девять посадок</a>
+<a href="#guidance">Точность наведения</a></article>
+<article><a data-time="672" href="../assets/mars/scenes/672.jpg"><img alt="" height="270" src="../assets/mars/784.jpg" width="480"/><time datetime="PT672S">11:12</time>Посадка на лёд</a>
+<a href="#ice">Механика льда</a></article>
+<article><a data-time="836" href="../assets/mars/scenes/836.jpg"><img alt="" height="270" src="../assets/mars/855.jpg" width="480"/><time datetime="PT836S">13:56</time>Первый шаг</a>
+<a href="https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_gets_festive_A_winter_wonderland_on_Mars" rel="noopener" target="_blank">Кратер Королёва ↗</a></article>
+<article><a data-time="907" href="../assets/mars/scenes/907.jpg"><img alt="" height="270" src="../assets/mars/933.jpg" width="480"/><time datetime="PT907S">15:07</time>Лаборатория на льду</a>
+<a href="#pump">Опыт с насосом</a></article>
+<article><a data-time="1025" href="../assets/mars/scenes/1025.jpg"><img alt="" height="270" src="../assets/mars/1076.jpg" width="480"/><time datetime="PT1025S">17:05</time>Tesla на льду</a>
+<a href="#brief">Движение по поверхности</a></article>
+<article><a data-time="1168" href="../assets/mars/scenes/1168.jpg"><img alt="" height="270" src="../assets/mars/1180.jpg" width="480"/><time datetime="PT1168S">19:28</time>Город на Марсе</a>
+<a href="ice-base.html">Ледовая база →</a></article>
+</div><details aria-label="Все 27 эпизодов" id="chapters"><summary>Все 27 эпизодов</summary><div><a data-time="0" href="../assets/mars/scenes/0.jpg"><time datetime="PT0S">00:00</time>Успеет ли Starship сесть на Марс до следующего стартового окна?</a>
+<a data-time="51" href="../assets/mars/scenes/51.jpg"><time datetime="PT51S">00:51</time>Почему именно кратер Королёва?</a>
+<a data-time="100" href="../assets/mars/scenes/100.jpg"><time datetime="PT100S">01:40</time>Шесть выдвижных посадочных опор</a>
+<a data-time="149" href="../assets/mars/scenes/149.jpg"><time datetime="PT149S">02:29</time>Два прохода через атмосферу и максимальный нагрев</a>
+<a data-time="179" href="../assets/mars/scenes/179.jpg"><time datetime="PT179S">02:59</time>Как сохранить топливо холодным на орбите и во время перелёта</a>
+<a data-time="226" href="../assets/mars/scenes/226.jpg"><time datetime="PT226S">03:46</time>Как воздушные струи могут уберечь теплозащитные плитки танкера</a>
+<a data-time="286" href="../assets/mars/scenes/286.jpg"><time datetime="PT286S">04:46</time>Один порыв ветра, два захода с MAS и без неё</a>
+<a data-time="300" href="../assets/mars/scenes/300.jpg"><time datetime="PT300S">05:00</time>Один Starlink, три задачи</a>
+<a data-time="341" href="../assets/mars/scenes/341.jpg"><time datetime="PT341S">05:41</time>Как подготовить Optimus к перелёту на Марс</a>
+<a data-time="390" href="../assets/mars/scenes/390.jpg"><time datetime="PT390S">06:30</time>Как приспособить скафандр Dragon для робота</a>
+<a data-time="420" href="../assets/mars/scenes/420.jpg"><time datetime="PT420S">07:00</time>Лаборатория в отсеке для Starlink</a>
+<a data-time="458" href="../assets/mars/scenes/458.jpg"><time datetime="PT458S">07:38</time>Оснащение Starship</a>
+<a data-time="491" href="../assets/mars/scenes/491.jpg"><time datetime="PT491S">08:11</time>Старт, дозаправка на орбите и отлёт</a>
+<a data-time="529" href="../assets/mars/scenes/529.jpg"><time datetime="PT529S">08:49</time>Два календаря и марсианская весна</a>
+<a data-time="570" href="../assets/mars/scenes/570.jpg"><time datetime="PT570S">09:30</time>Аэродинамический захват и наведение на кратер Королёва</a>
+<a data-time="611" href="../assets/mars/scenes/611.jpg"><time datetime="PT611S">10:11</time>Две коррекции и девять смоделированных посадок</a>
+<a data-time="636" href="../assets/mars/scenes/636.jpg"><time datetime="PT636S">10:36</time>Два орбитальных спутника и ретранслятор на пролётной траектории</a>
+<a data-time="672" href="../assets/mars/scenes/672.jpg"><time datetime="PT672S">11:12</time>Посадка Starship на пористый лёд</a>
+<a data-time="836" href="../assets/mars/scenes/836.jpg"><time datetime="PT836S">13:56</time>Первый шаг и полярный день</a>
+<a data-time="907" href="../assets/mars/scenes/907.jpg"><time datetime="PT907S">15:07</time>Запустится ли водяной насос после марсианской ночи?</a>
+<a data-time="936" href="../assets/mars/scenes/936.jpg"><time datetime="PT936S">15:36</time>Марсианский вертолёт для осмотра и съёмки</a>
+<a data-time="950" href="../assets/mars/scenes/950.jpg"><time datetime="PT950S">15:50</time>Спуск груза с помощью четырёх лебёдок</a>
+<a data-time="1025" href="../assets/mars/scenes/1025.jpg"><time datetime="PT1025S">17:05</time>Шасси Tesla на марсианском льду</a>
+<a data-time="1106" href="../assets/mars/scenes/1106.jpg"><time datetime="PT1106S">18:26</time>Как получить топливо изо льда и углекислого газа</a>
+<a data-time="1124" href="../assets/mars/scenes/1124.jpg"><time datetime="PT1124S">18:44</time>Исследование края кратера</a>
+<a data-time="1138" href="../assets/mars/scenes/1138.jpg"><time datetime="PT1138S">18:58</time>Что мы можем узнать к декабрю 2028 года</a>
+<a data-time="1168" href="../assets/mars/scenes/1168.jpg"><time datetime="PT1168S">19:28</time>От первого следа до города</a></div></details></section>
+<section id="research"><small>ИССЛЕДОВАНИЯ  /  ОТКРЫТЫЕ ВОПРОСЫ</small><h2>Ваша диссертация может начаться <em>здесь.</em></h2>
+<p>Что бы вы измерили в первую очередь? Какой результат заставил бы вас пересмотреть гипотезу?</p>
+<details id="pump"><summary><small>01</small><span>Как с Земли определить, замёрз ли насос?</span><b>Робототехника</b></summary>
+<div class="study"><div><p>После марсианской ночи насос не запускается. Можно ли по току двигателя и расходу воды отличить ледяную пробку в трубке от заклинивания ротора?</p><a data-time="907" data-watch="Посмотреть эпизод ↑" href="../assets/mars/scenes/907.jpg"><time datetime="PT907S">15:07</time>Посмотреть кадр ↑</a></div><div><h3>Предлагаем эксперимент</h3><p>Сравните графики пуска в трёх случаях. Насос исправен, трубка замёрзла или ротор заблокирован. Скройте от участников, какому режиму соответствует каждый график. При постоянном напряжении питания регистрируйте ток (А), расход воды (л/мин) и время (с).</p><h3>Как оценить результат?</h3><p>Определите долю ошибочных диагнозов. Если признаки двух неисправностей похожи, проверьте, поможет ли их различить один дополнительный датчик давления.</p><a download="pump-ru.md" href="../assets/mars/pump-ru.md" hreflang="ru">Скачать задание для семинара · MD ↓</a></div></div></details>
+<details id="guidance"><summary><small>02</small><span>Насколько надёжно наведение за два прохода через атмосферу?</span><b>Динамика полёта</b></summary>
+<div class="study"><div><p>В фильме мы сравниваем девять смоделированных посадок. Сохранится ли преимущество в точности наведения в более широком диапазоне атмосферных условий?</p><a data-time="611" data-watch="Посмотреть эпизод ↑" href="../assets/mars/scenes/611.jpg"><time datetime="PT611S">10:11</time>Посмотреть кадр ↑</a></div><div><h3>Предлагаем эксперимент</h3><p>Смоделируйте попарно полёты с одним и двумя проходами. В каждой паре задайте одинаковые начальные погрешности, профили атмосферы и запас топлива на коррекцию. Определите отклонение от цели (км) и расход топлива (кг).</p><h3>Как оценить результат?</h3><p>На большей выборке сравните медиану и 95-й процентиль отклонения. Выясните, при каких условиях второй проход увеличивает отклонение.</p><a download="guidance-ru.md" href="../assets/mars/guidance-ru.md" hreflang="ru">Скачать задание для семинара · MD ↓</a></div></div></details>
+<details id="ice"><summary><small>03</small><span>Какой зазор останется под кораблём после посадки?</span><b>Механика льда</b></summary>
+<div class="study"><div><p>В модели предполагается, что пористость льда составляет 50 %. Как неравномерное уплотнение льда под шестью опорами повлияет на окончательный наклон корабля?</p><a data-time="672" data-watch="Посмотреть эпизод ↑" href="../assets/mars/scenes/672.jpg"><time datetime="PT672S">11:12</time>Посмотреть кадр ↑</a></div><div><h3>Предлагаем эксперимент</h3><p>На уменьшенной модели независимо меняйте пористость льда и температуру опор. До наступления теплового равновесия регистрируйте глубину погружения каждой опоры (мм), температуру (°C) и время (с).</p><h3>Как оценить результат?</h3><p>Покажите на графиках, как со временем меняются угол наклона корабля и минимальный зазор между нижней кромкой корпуса и льдом. Сравните однородный лёд со случаем, когда под одной опорой есть более мягкий слой.</p><a download="ice-ru.md" href="../assets/mars/ice-ru.md" hreflang="ru">Скачать задание для семинара · MD ↓</a></div></div></details>
+</section>
+<section id="brief"><small>ИНЖЕНЕРНЫЕ РЕШЕНИЯ   /   v5.5.1</small><h2>Инженерный обзор</h2>
+<div class="columns"><div><h3>Питание и связь</h3><p>Во время перелёта один Starlink питает корабль. Ещё два спутника выходят на орбиту Марса и ретранслируют данные. Важно развернуть солнечные батареи и сохранить связь при спуске.</p></div>
+<div><h3>Посадка</h3><p>После двух проходов через атмосферу корабль выпускает шесть опор. В модели они погружаются в пористый лёд на 1,16 м. Фактическая глубина будет зависеть от свойств льда в месте посадки.</p></div>
+<div><h3>Движение по поверхности</h3><p>Когда корабль стабилизируется, четыре лебёдки опускают груз. Шасси с аккумуляторным питанием позволило бы роботу преодолевать бо́льшие расстояния. Предстоит проверить запуск на морозе и сцепление со льдом.</p></div></div>
+<h3>Инженерный архив · v4.3</h3>
+<div class="links"><a href="https://romanko.github.io/mars2027/engineering/Brief-ru.pdf" rel="noopener" target="_blank">Инженерный обзор · PDF ↗</a>
+<a href="https://romanko.github.io/mars2027/engineering/Project-ru.pdf" rel="noopener" target="_blank">Описание миссии · PDF ↗</a>
+<a href="https://romanko.github.io/mars2027/?lang=ru" rel="noopener" target="_blank">Интерактивная миссия ↗</a>
+<a href="https://romanko.github.io/mars2027/calendar.html?lang=ru" rel="noopener" target="_blank">Орбитальный календарь ↗</a>
+<a href="https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-RU.mp4" rel="noopener" target="_blank">Предыдущий фильм · v4.2 · MP4 ↓</a></div>
+<h3 id="society">Первоисточники</h3><div class="links"><a href="https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_gets_festive_A_winter_wonderland_on_Mars" rel="noopener" target="_blank">ESA · Кратер Королёва · EN</a>
+<a href="https://ssd.jpl.nasa.gov/horizons/manual.html" rel="noopener" target="_blank">NASA JPL · Horizons · EN</a>
+<a href="https://science.nasa.gov/mars/mars-relay-network/" rel="noopener" target="_blank">NASA · Сеть ретрансляции данных на Марсе · EN</a></div><details id="credits"><summary>Авторы фильма и источники иллюстраций</summary>
+<p>Команда Королёва разработала концепцию миссии, выполнила расчёты и создала анимацию. Даты и расчёты относятся к предложенному сценарию полёта. Английская озвучка синтезирована в Kokoro голосами Michael и Heart. Это независимый проект команды. Упоминания SpaceX и Tesla не означают, что эти компании поддерживают проект.</p>
+<ul>
+<li>Кратер Королёва · ESA/DLR/FU Berlin, Mars Express HRSC · <a href="https://www.esa.int/ESA_Multimedia/Images/2018/12/Perspective_view_of_Korolev_crater" rel="noopener" target="_blank">Перспектива ↗</a> · <a href="https://www.esa.int/ESA_Multimedia/Images/2018/12/Plan_view_of_Korolev_crater" rel="noopener" target="_blank">Вид сверху ↗</a>. Кадрированные изображения с отметками · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" rel="noopener" target="_blank">CC BY-SA 3.0 IGO ↗</a>.</li>
+<li>Текстуры вращающихся моделей Земли, Луны и Марса · <a href="https://www.solarsystemscope.com/textures/" rel="noopener" target="_blank">Solar System Scope ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0 ↗</a>.</li>
+<li><a href="https://romanko.github.io/emblems/01-interactive.svg" rel="noopener" target="_blank">ДТМ 1.3 Вадима Романько ↗</a> · Изображение Галактики на заключительной диаграмме · <a href="https://www.eso.org/public/images/eso1339g/" rel="noopener" target="_blank">Млечный Путь ↗</a> · NASA/JPL-Caltech/ESO/R. Hurt · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0 ↗</a>.</li>
+<li>Космическая паутина, кадр seqB_063 с изменённой яркостью · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/" rel="noopener" target="_blank">Millennium Simulation ↗</a> · <a href="https://doi.org/10.1038/nature03597" rel="noopener" target="_blank">Springel et al. (2005) ↗</a>.</li>
+</ul>
+</details>
+<h3>Другие проекты</h3><div class="links"><a href="mechazilla.html">Воздушно-струйная Система Мехазиллы →</a>
+<a href="ice-base.html">Ледовая база →</a>
+<a href="oases.html">Оазисы на Марсе →</a>
+<a href="https://romanko.github.io/teis/ru/" rel="noopener" target="_blank">ТЭИС ↗</a></div>
+</section>
+</main>
+<footer><small>Космическая паутина · <a href="https://wwwmpa.mpa-garching.mpg.de/galform/millennium/">Millennium Simulation · Springel et al. (2005)</a></small><a href="https://github.com/romanko/mars2027/blob/main/README.ru.md" rel="noopener" target="_blank" title="romanko/mars2027">GitHub</a></footer>
+</body></html>
